@@ -1,11 +1,10 @@
 ---
-import { getCollection } from 'astro:content';
-import { Picture } from 'astro:assets';
 import Foto from './Foto.astro';
 import Marcador from './Marcador.astro';
+import IndiceBodas from './IndiceBodas.astro';
+import Formulario from './Formulario.astro';
 import { inicio } from '../content/inicio/textos';
 import { nav, contacto } from '../lib/rutas';
-import { foto } from '../lib/fotos';
 import type { Lang } from '../lib/i18n';
 
 interface Props { lang: Lang }
@@ -14,8 +13,6 @@ const x = inicio[lang];
 const ruta = (id: string) => nav[lang].find((n) => n.id === id)!.href;
 const otro = lang === 'es' ? 'en' : 'es';
 const rutaOtro = (id: string) => nav[otro].find((n) => n.id === id)!.href;
-const bodas = (await getCollection('bodas')).filter((b) => b.data.destacada).sort((a, b) => a.data.orden - b.data.orden);
-const base = ruta('bodas');
 ---
 <main id="contenido">
   <section class="co-hero-t co-grid" aria-labelledby="hero-t">
@@ -39,32 +36,11 @@ const base = ruta('bodas');
       <h2 class="co-h2" data-lineas id="so-t" set:html={x.sobre.titulo} />
       <p class="co-cuerpo">{x.sobre.cuerpo}</p>
       <ul class="co-sobre__datos">{x.sobre.datos.map((d) => <li>{d}</li>)}</ul>
-      <a class="co-enlace" href={ruta('sobre')}>{x.sobre.enlace}</a>
+      <a class="co-enlace" href={`${ruta("sobre")}#preguntas`}>{x.sobre.enlace}</a>
     </div>
   </section>
 
-  <section class="co-indice co-grid" aria-labelledby="ix-t" data-indice>
-    <div class="co-indice__cab"><h2 class="co-etiqueta co-etiqueta--filete" id="ix-t">{x.indice.titulo}</h2><p class="co-nota">{x.indice.nota}</p></div>
-    <ol class="co-indice__lista">
-      {bodas.map((b, n) => (
-        <li><a class:list={['co-indice__fila', { 'is-activa': n === 0 }]} href={`${base}${b.id}/`} data-n={n}>
-          <span class="co-indice__nombres">{b.data.pareja[0]} <i>+</i> {b.data.pareja[1]}</span>
-          <span class="co-indice__meta"><span>{b.data.lugar}</span><span>{b.data.anio}</span></span>
-          <Picture class="co-indice__miniatura" src={foto(b.data.portada)} alt="" formats={['avif', 'webp']} widths={[176, 352]} sizes="88px" loading="lazy" />
-        </a></li>
-      ))}
-    </ol>
-    <figure class="co-indice__vista">
-      <div class="co-indice__marco">
-        {bodas.map((b, n) => (
-          <Picture src={foto(b.data.portada)} alt={`${b.data.pareja[0]} ${lang === 'es' ? 'y' : 'and'} ${b.data.pareja[1]}`} class={n === 0 ? 'is-activa' : ''}
-            formats={['avif', 'webp']} widths={[480, 768, 1024]} sizes="(min-width: 1024px) 40vw, 100vw" loading="lazy" />
-        ))}
-      </div>
-      <figcaption class="co-foto__credito">{x.credito}</figcaption>
-    </figure>
-    <div class="co-indice__pie"><a class="co-enlace" href={base}>{x.indice.todas}</a></div>
-  </section>
+  <IndiceBodas lang={lang} titulo={x.indice.titulo} nota={x.indice.nota} todas={x.indice.todas} />
 
   <figure class="co-testimonio co-grid" aria-label={x.testimonio.etiqueta}>
     <p class="co-etiqueta">{x.testimonio.etiqueta}</p>
@@ -97,7 +73,7 @@ const base = ruta('bodas');
       <p class="co-etiqueta co-etiqueta--filete">{x.proceso.etiqueta}</p>
       <h2 class="co-h2" data-lineas id="pr-t" set:html={x.proceso.titulo} />
       <p class="co-cuerpo">{x.proceso.cuerpo}</p>
-      <a class="co-enlace" href={ruta('iglesia')}>{x.proceso.enlace}</a>
+      <a class="co-enlace" href={`${ruta("iglesia")}#proceso`}>{x.proceso.enlace}</a>
     </div>
     <ol class="co-proceso__pasos">
       {x.proceso.pasos.map(([e, t, d], i) => (
@@ -106,35 +82,15 @@ const base = ruta('bodas');
     </ol>
   </section>
 
-  <section class="co-form-sec co-grid inicio-cta" aria-labelledby="cta-t">
+  <section class="co-form-sec co-grid" id="escribeme" aria-labelledby="cta-t">
     <div class="co-form-sec__intro">
       <p class="co-etiqueta co-etiqueta--filete">{x.cta.etiqueta}</p>
       <h2 class="co-h2" data-lineas id="cta-t" set:html={x.cta.titulo} />
       <p class="co-cuerpo">{x.cta.cuerpo}</p>
-      <a class="co-boton" href={ruta('escribeme')}>{x.cta.enlace}</a>
+      <p class="co-nota">{lang === 'es' ? '¿Prefieren WhatsApp?' : 'Prefer WhatsApp?'} <a class="co-link" href={contacto.whatsapp[lang]}>{lang === 'es' ? 'Escríbanme aquí' : 'Message me here'}</a></p>
     </div>
+    <div class="form-col"><Formulario lang={lang} id="fi" /></div>
   </section>
 </main>
 
-<style>
-  .inicio-cta .co-boton { display: inline-flex; align-items: center; text-decoration: none; margin-top: var(--esp-16); }
-  .inicio-cta .co-form-sec__intro { grid-column: 1 / span 7; display: grid; gap: var(--esp-24); justify-items: start; }
-</style>
 
-<script>
-  // Índice: la fila activa (hover o foco de teclado) revela su foto
-  document.addEventListener('astro:page-load', () => {
-    document.querySelectorAll<HTMLElement>('[data-indice]').forEach((ix) => {
-      const imgs = ix.querySelectorAll('.co-indice__marco img');
-      const filas = ix.querySelectorAll<HTMLElement>('.co-indice__fila');
-      filas.forEach((f) => {
-        const act = () => {
-          const n = Number(f.dataset.n);
-          imgs.forEach((im, i) => im.classList.toggle('is-activa', i === n));
-          filas.forEach((o) => o.classList.toggle('is-activa', o === f));
-        };
-        f.addEventListener('mouseenter', act); f.addEventListener('focus', act);
-      });
-    });
-  });
-</script>

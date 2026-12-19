@@ -1,0 +1,72 @@
+---
+import Cabecera from './Cabecera.astro';
+import Foto from '../Foto.astro';
+import Marcador from '../Marcador.astro';
+import { paginas } from '../../content/paginas/textos';
+import { inicio } from '../../content/inicio/textos';
+import { nav } from '../../lib/rutas';
+import type { Lang } from '../../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const x = paginas[lang].iglesia;
+const h = inicio[lang];
+const ruta = (id: string) => nav[lang].find((n) => n.id === id)!.href;
+---
+<main id="contenido">
+  <Cabecera etiqueta={x.etiqueta} h1={x.h1}><p class="co-lead">{x.lead}</p><a class="co-enlace" href={ruta('escribeme')}>{h.cta.enlace}</a></Cabecera>
+
+  <section class="co-imagen-unica co-grid" aria-label={x.fotoAlt}>
+    <Foto src="boda-3/10.jpg" alt={x.fotoAlt} credito={h.credito} sizes="(min-width: 1024px) 80vw, 100vw" />
+  </section>
+
+  <section class="bloque co-grid" aria-labelledby="ig-cita">
+    <div class="bloque__cab"><p class="co-etiqueta co-etiqueta--filete" id="ig-cita">{lang === 'es' ? 'En sus palabras' : 'In her words'}</p></div>
+    <div class="bloque__cuerpo">
+      <blockquote><p>«{x.cita}»</p><cite>{x.citaQuien}</cite></blockquote>
+    </div>
+  </section>
+
+  <section class="co-iglesia co-sobre-selva" aria-labelledby="ig-t">
+    <div class="co-iglesia__in co-grid">
+      <p class="co-etiqueta">{x.ceremoniaEt}</p>
+      <h2 class="co-h2" data-lineas id="ig-t" set:html={x.ceremoniaH} />
+      <ul class="co-iglesia__lista">{h.iglesia.lista.map(([t, d]) => <li><strong>{t}</strong><span>{d}</span></li>)}</ul>
+      <div class="co-iglesia__mano"><Marcador texto={h.iglesia.mano} r="45" mano /></div>
+    </div>
+  </section>
+
+  <section class="bloque co-grid" aria-labelledby="ig-ce">
+    <div class="bloque__cab">
+      <p class="co-etiqueta co-etiqueta--filete">{x.ceremoniaEt}</p>
+      <h2 class="co-h2" data-lineas id="ig-ce" set:html={lang === 'es' ? 'El protocolo, <em>de principio a fin.</em>' : 'The protocol, <em>start to finish.</em>'} />
+    </div>
+    <div class="bloque__cuerpo">
+      <p class="co-cuerpo">{x.ceremoniaTxt}</p>
+      <Foto src="boda-3/11.jpg" alt={x.foto2Alt} credito={h.credito} sizes="(min-width: 1024px) 45vw, 100vw" />
+    </div>
+  </section>
+
+  <section class="co-proceso co-grid" aria-labelledby="pr-t" id="proceso">
+    <div class="co-proceso__cab">
+      <p class="co-etiqueta co-etiqueta--filete">{h.proceso.etiqueta}</p>
+      <h2 class="co-h2" data-lineas id="pr-t" set:html={h.proceso.titulo} />
+      <p class="co-cuerpo">{h.proceso.cuerpo}</p>
+    </div>
+    <ol class="co-proceso__pasos">
+      {h.proceso.pasos.map(([e, t, d], i) => (
+        <li class="co-proceso__paso co-mascara"><span class="co-proceso__num" aria-hidden="true">{i + 1}</span><div><p class="co-etiqueta">{e}</p><h3 class="co-h3">{t}</h3><p class="co-cuerpo">{d}</p></div></li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="bloque co-grid" aria-labelledby="ig-ti">
+    <div class="bloque__cab">
+      <p class="co-etiqueta co-etiqueta--filete">{x.tiemposEt}</p>
+      <h2 class="co-h2" data-lineas id="ig-ti" set:html={x.tiemposH} />
+    </div>
+    <div class="bloque__cuerpo">
+      <dl class="datos-tabla">{x.tiempos.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      <a class="co-enlace" href={ruta('escribeme')}>{h.cta.enlace}</a>
+    </div>
+  </section>
+</main>

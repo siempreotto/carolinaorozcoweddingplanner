@@ -1,15 +1,9 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import Pagina from '../../../components/paginas/Colombia.astro';
+import { paginas } from '../../../content/paginas/textos';
+const x = paginas.en.colombia;
 ---
-<Base title="Marry in Colombia · Carolina Orozco" lang="en" seccion="colombia">
-  <main id="contenido" class="co-grid prov">
-    <h1 class="co-h1" data-lineas>Marry in Colombia</h1>
-    <div class="co-ph r-169 co-mascara"><span class="co-ph__txt">Placeholder page: built in step 6.</span></div>
-    <div class="espaciador" aria-hidden="true"></div>
-  </main>
+<Base title={x.titulo} description={x.desc} lang="en" seccion="colombia">
+  <Pagina lang="en" />
 </Base>
-<style>
-  .prov { padding-block: var(--esp-96); row-gap: var(--esp-48); }
-  .prov > * { grid-column: 1 / -1; }
-  .espaciador { height: 120vh; }
-</style>

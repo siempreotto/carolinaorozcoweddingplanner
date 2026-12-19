@@ -1,0 +1,32 @@
+---
+import Formulario from '../Formulario.astro';
+import { paginas } from '../../content/paginas/textos';
+import { contacto } from '../../lib/rutas';
+import type { Lang } from '../../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const x = paginas[lang].escribeme;
+const es = lang === 'es';
+---
+<main id="contenido">
+  <section class="co-form-sec co-grid escribeme" aria-labelledby="pg-t">
+    <div class="co-form-sec__intro">
+      <p class="co-etiqueta co-etiqueta--filete">{x.etiqueta}</p>
+      <h1 class="co-h1" data-lineas id="pg-t" set:html={x.h1} />
+      <p class="co-cuerpo">{x.cuerpo}</p>
+      <p class="co-nota">{es ? '¿Prefieren WhatsApp?' : 'Prefer WhatsApp?'} <a class="co-link" href={contacto.whatsapp[lang]}>{es ? 'Escríbanme aquí' : 'Message me here'}</a></p>
+      <dl class="datos-tabla escribeme__directo">
+        <div><dt>{x.correo}</dt><dd><a class="co-link" href={`mailto:${contacto.email}`}>{contacto.email}</a></dd></div>
+        <div><dt>WhatsApp</dt><dd><a class="co-link" href={contacto.whatsapp[lang]}>{contacto.whatsappNumero}</a></dd></div>
+        <div><dt>{x.instagram}</dt><dd><a class="co-link" href={contacto.instagram}>{contacto.instagramUsuario}</a></dd></div>
+      </dl>
+    </div>
+    <div class="form-col"><Formulario lang={lang} id="fe" /></div>
+  </section>
+</main>
+<style>
+  .escribeme { padding-top: var(--esp-128); }
+  .escribeme__directo { margin-top: var(--esp-24); }
+  .escribeme__directo dd { font-family: var(--font-sans); font-size: 0.9375rem; overflow-wrap: anywhere; }
+  @container co (max-width: 767px) { .escribeme { padding-top: var(--esp-64); } }
+</style>

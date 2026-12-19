@@ -1,0 +1,102 @@
+---
+import Marcador from './Marcador.astro';
+import { endpoint, correoDestino } from '../lib/formulario';
+import type { Lang } from '../lib/i18n';
+import { contacto } from '../lib/rutas';
+
+interface Props { lang: Lang; id?: string; /** 'escribeme' (completo) o 'guia' (nombre y correo) */ tipo?: 'escribeme' | 'guia' }
+const { lang, id = 'f', tipo = 'escribeme' } = Astro.props;
+const es = lang === 'es';
+// Microcopy: tabla de 08-bilingue.md. Lo que no está ahí, marcado como borrador.
+const x = es ? {
+  nombres: 'Nombres de la pareja', nombresPh: 'Ana y Tomás', nombresErr: 'Escriban sus nombres para saber a quién respondo.',
+  email: 'Email', emailErr: 'Revisen el correo: le falta algo.', ok: 'Listo, gracias.',
+  whatsapp: 'WhatsApp', whatsappAyuda: 'Con indicativo del país.',
+  fecha: 'Fecha o temporada', fechaPh: 'Diciembre de 2027', ciudad: 'Ciudad o destino', ciudadPh: 'Cartagena, aún no sabemos…',
+  religiosa: '¿Ceremonia religiosa?', si: 'Sí, por la Iglesia', no: 'No',
+  invitados: 'Invitados', invitadosAyuda: 'Un número aproximado está bien.', invitadosErr: 'Escriban un número, aunque sea aproximado.',
+  rango: 'Rango de inversión', conversar: 'Prefiero conversarlo', r1: '[Rango 1 por confirmar]', r2: '[Rango 2 por confirmar]', r3: '[Rango 3 por confirmar]',
+  mensaje: 'Cuéntenme de ustedes', mensajePh: 'Cómo se conocieron, qué se imaginan, qué les preocupa…',
+  enviar: tipo === 'guia' ? 'Descargar la guía' : 'Enviar mensaje', enviando: 'Enviando…', personal: 'Respondo yo, personalmente.',
+  fallo: 'No pudimos enviar el mensaje. Inténtenlo de nuevo o escríbanme por WhatsApp.',
+  recibido: 'Mensaje recibido', gracias: 'Gracias, ya tengo su mensaje.',
+  leo: 'Leo cada mensaje yo misma y les respondo pronto, por correo o por WhatsApp. Mientras tanto, si quieren, miren las bodas reales.',
+  guiaGracias: 'Gracias, les envío la guía por correo.', // borrador
+  // Sin servicio de envío (borrador para aprobación)
+  correoTit: 'Su correo ya tiene el mensaje', correoTxt: 'Se abrió su programa de correo con todo lo que escribieron. Solo falta darle enviar desde ahí. Si no se abrió, escríbanme a',
+  firma: '[FIRMA: Carolina, escaneada — pendiente]', asunto: tipo === 'guia' ? 'Guía: casarse en Colombia' : 'Escríbeme desde la web',
+} : {
+  nombres: 'Your names', nombresPh: 'Ana and Tom', nombresErr: 'Add your names so I know who I’m writing back to.',
+  email: 'Email', emailErr: 'Please check your email address.', ok: 'Done, thank you.',
+  whatsapp: 'WhatsApp', whatsappAyuda: 'Include your country code.',
+  fecha: 'Date or season', fechaPh: 'December 2027', ciudad: 'City or destination', ciudadPh: 'Cartagena, not sure yet…',
+  religiosa: 'Church ceremony?', si: 'Yes, in the Church', no: 'No',
+  invitados: 'Guests', invitadosAyuda: 'A rough number is fine.', invitadosErr: 'Add a number, even a rough one.',
+  rango: 'Investment range', conversar: 'I’d rather discuss it', r1: '[Range 1 to be confirmed]', r2: '[Range 2 to be confirmed]', r3: '[Range 3 to be confirmed]',
+  mensaje: 'Tell me about you', mensajePh: 'How you met, what you imagine, what worries you…',
+  enviar: tipo === 'guia' ? 'Download the guide' : 'Send message', enviando: 'Sending…', personal: 'I reply personally.',
+  fallo: 'Your message didn’t go through. Try again, or message me on WhatsApp.',
+  recibido: 'Message received', gracias: 'Thank you, I have your message.',
+  leo: 'I read every message myself and will reply soon, by email or WhatsApp. Meanwhile, have a look at the real weddings.',
+  guiaGracias: 'Thank you, I’ll send you the guide by email.',
+  correoTit: 'Your email is ready to send', correoTxt: 'Your email app opened with everything you wrote. Just press send there. If it didn’t open, write to me at',
+  firma: '[SIGNATURE: Carolina, scanned — pending]', asunto: tipo === 'guia' ? 'Guide: marry in Colombia' : 'Inquiry from the website',
+};
+const accion = endpoint || `mailto:${correoDestino}?subject=${encodeURIComponent(x.asunto)}`;
+const i = (s: string) => `${id}-${s}`;
+---
+<div class="formulario" data-formulario data-endpoint={endpoint} data-correo={correoDestino} data-asunto={x.asunto} data-enviando={x.enviando}>
+  <form class="co-form" action={accion} method="post" enctype={endpoint ? undefined : 'text/plain'} novalidate>
+    <input type="hidden" name="tipo" value={tipo} />
+    <input type="hidden" name="idioma" value={lang} />
+    <div class="co-campo"><label for={i('n')}>{x.nombres}</label><input id={i('n')} name="nombres" type="text" autocomplete="name" required placeholder={x.nombresPh} aria-describedby={i('n-e')} /><p class="co-campo__error"><span id={i('n-e')}>{x.nombresErr}</span></p><p class="co-campo__ok">{x.ok}</p></div>
+    {tipo === 'guia' ? (
+      <div class="co-campo"><label for={i('e')}>{x.email}</label><input id={i('e')} name="email" type="email" autocomplete="email" required spellcheck="false" aria-describedby={i('e-e')} /><p class="co-campo__error"><span id={i('e-e')}>{x.emailErr}</span></p><p class="co-campo__ok">{x.ok}</p></div>
+    ) : (
+      <>
+        <div class="co-fila-2">
+          <div class="co-campo"><label for={i('e')}>{x.email}</label><input id={i('e')} name="email" type="email" autocomplete="email" required spellcheck="false" aria-describedby={i('e-e')} /><p class="co-campo__error"><span id={i('e-e')}>{x.emailErr}</span></p><p class="co-campo__ok">{x.ok}</p></div>
+          <div class="co-campo"><label for={i('w')}>{x.whatsapp}</label><input id={i('w')} name="whatsapp" type="tel" autocomplete="tel" placeholder="+1 305 …" aria-describedby={i('w-a')} /><p class="co-campo__ayuda" id={i('w-a')}>{x.whatsappAyuda}</p></div>
+        </div>
+        <div class="co-fila-2">
+          <div class="co-campo"><label for={i('fe')}>{x.fecha}</label><input id={i('fe')} name="fecha" type="text" placeholder={x.fechaPh} /></div>
+          <div class="co-campo"><label for={i('c')}>{x.ciudad}</label><input id={i('c')} name="ciudad" type="text" placeholder={x.ciudadPh} /></div>
+        </div>
+        <fieldset class="co-campo"><legend>{x.religiosa}</legend><div class="co-opciones"><label class="co-opcion"><input type="radio" name="religiosa" value="si" checked /> {x.si}</label><label class="co-opcion"><input type="radio" name="religiosa" value="no" /> {x.no}</label></div></fieldset>
+        <div class="co-fila-2">
+          <div class="co-campo"><label for={i('i')}>{x.invitados}</label><input id={i('i')} name="invitados" type="number" min="1" inputmode="numeric" placeholder="120" aria-describedby={`${i('i-a')} ${i('i-e')}`} /><p class="co-campo__ayuda" id={i('i-a')}>{x.invitadosAyuda}</p><p class="co-campo__error"><span id={i('i-e')}>{x.invitadosErr}</span></p></div>
+          <div class="co-campo"><label for={i('p')}>{x.rango}</label><select id={i('p')} name="rango"><option>{x.conversar}</option><option>{x.r1}</option><option>{x.r2}</option><option>{x.r3}</option></select></div>
+        </div>
+        <div class="co-campo"><label for={i('m')}>{x.mensaje}</label><textarea id={i('m')} name="mensaje" placeholder={x.mensajePh}></textarea></div>
+      </>
+    )}
+    <div class="co-form__envio">
+      <button class="co-boton" type="submit">{x.enviar}</button>
+      <span class="co-nota">{x.personal}</span>
+    </div>
+    <p class="co-campo__error formulario__fallo" role="alert" hidden>{x.fallo} <a class="co-link" href={contacto.whatsapp[lang]}>WhatsApp</a></p>
+  </form>
+  <template data-ok>
+    <div class="co-confirmacion" role="status" tabindex="-1">
+      <p class="co-etiqueta">{x.recibido}</p>
+      <p class="co-h3">{tipo === 'guia' ? x.guiaGracias : x.gracias}</p>
+      <p class="co-cuerpo">{x.leo}</p>
+      <div class="co-firma"><Marcador texto={x.firma} r="32" mano class="co-firma" /></div>
+      <p class="co-nota">Carolina Orozco</p>
+    </div>
+  </template>
+  <template data-correo-ok>
+    <div class="co-confirmacion" role="status" tabindex="-1">
+      <p class="co-etiqueta">{x.recibido}</p>
+      <p class="co-h3">{x.correoTit}</p>
+      <p class="co-cuerpo">{x.correoTxt} <a class="co-link" href={`mailto:${correoDestino}`}>{correoDestino}</a>.</p>
+      <div class="co-firma"><Marcador texto={x.firma} r="32" mano class="co-firma" /></div>
+      <p class="co-nota">Carolina Orozco</p>
+    </div>
+  </template>
+</div>
+
+<script>
+  import { iniciarFormularios } from '../lib/formularios-cliente';
+  document.addEventListener('astro:page-load', iniciarFormularios);
+</script>

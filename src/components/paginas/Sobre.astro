@@ -1,0 +1,44 @@
+---
+import Cabecera from './Cabecera.astro';
+import Marcador from '../Marcador.astro';
+import { paginas } from '../../content/paginas/textos';
+import { inicio } from '../../content/inicio/textos';
+import { nav, contacto } from '../../lib/rutas';
+import type { Lang } from '../../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const x = paginas[lang].sobre;
+const h = inicio[lang];
+const escribeme = nav[lang].find((n) => n.id === 'escribeme')!.href;
+---
+<main id="contenido">
+  <Cabecera etiqueta={x.etiqueta} h1={x.h1} />
+
+  <section class="co-sobre co-grid" aria-label={x.etiqueta}>
+    <div class="co-foto co-mascara"><Marcador texto={x.foto} r="45" /></div>
+    <div class="co-sobre__texto co-fade">
+      <p class="co-h3">{x.cuerpo}</p>
+      <dl class="datos-tabla">{x.datos.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      <a class="co-enlace" href={escribeme}>{h.cta.enlace}</a>
+    </div>
+  </section>
+
+  <figure class="co-testimonio co-grid" aria-label={h.testimonio.etiqueta}>
+    <p class="co-etiqueta">{h.testimonio.etiqueta}</p>
+    <blockquote><p><span class="is-pendiente">{h.testimonio.cita}</span></p></blockquote>
+    <figcaption><strong>{h.testimonio.quien}</strong><span class="co-nota">{h.testimonio.donde}</span><a class="co-enlace" href={contacto.instagram}>{h.testimonio.video}</a></figcaption>
+  </figure>
+
+  <section class="bloque co-grid" id="preguntas" aria-labelledby="so-fa">
+    <div class="bloque__cab">
+      <p class="co-etiqueta co-etiqueta--filete">{x.faqEt}</p>
+      <h2 class="co-h2" data-lineas id="so-fa" set:html={x.faqH} />
+    </div>
+    <div class="bloque__cuerpo">
+      <div class="preguntas">
+        {x.faq.map(([q, a]) => <details><summary>{q}</summary><div><p class="co-cuerpo">{a}</p></div></details>)}
+      </div>
+      <a class="co-enlace" href={escribeme}>{h.cta.enlace}</a>
+    </div>
+  </section>
+</main>

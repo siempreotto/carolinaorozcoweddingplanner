@@ -1,0 +1,23 @@
+---
+import Cabecera from './Cabecera.astro';
+import IndiceBodas from '../IndiceBodas.astro';
+import { paginas } from '../../content/paginas/textos';
+import { nav } from '../../lib/rutas';
+import type { Lang } from '../../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const x = paginas[lang].bodas;
+const es = lang === 'es';
+const escribeme = nav[lang].find((n) => n.id === 'escribeme')!.href;
+---
+<main id="contenido">
+  <Cabecera etiqueta={x.etiqueta} h1={x.h1}><p class="co-lead">{x.lead}</p></Cabecera>
+  <IndiceBodas lang={lang} titulo={es ? 'Todas las bodas' : 'All weddings'} nota={x.nota} soloDestacadas={false} />
+  <section class="bloque co-grid" aria-label={es ? 'Escríbeme' : 'Inquire'}>
+    <div class="bloque__cab"><p class="co-etiqueta co-etiqueta--filete">{es ? 'Escríbeme' : 'Inquire'}</p></div>
+    <div class="bloque__cuerpo">
+      <p class="co-h2" set:html={es ? 'Cuéntenme de <em>ustedes.</em>' : 'Tell me about <em>you.</em>'} />
+      <a class="co-enlace" href={escribeme}>{es ? 'Escríbeme' : 'Inquire'}</a>
+    </div>
+  </section>
+</main>

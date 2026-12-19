@@ -1,15 +1,9 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import Pagina from '../../../components/paginas/Bodas.astro';
+import { paginas } from '../../../content/paginas/textos';
+const x = paginas.es.bodas;
 ---
-<Base title="Bodas · Carolina Orozco" lang="es" seccion="bodas">
-  <main id="contenido" class="co-grid prov">
-    <h1 class="co-h1" data-lineas>Bodas</h1>
-    <div class="co-ph r-169 co-mascara"><span class="co-ph__txt">Página provisional: se construye en el paso 6.</span></div>
-    <div class="espaciador" aria-hidden="true"></div>
-  </main>
+<Base title={x.titulo} description={x.desc} lang="es" seccion="bodas">
+  <Pagina lang="es" />
 </Base>
-<style>
-  .prov { padding-block: var(--esp-96); row-gap: var(--esp-48); }
-  .prov > * { grid-column: 1 / -1; }
-  .espaciador { height: 120vh; }
-</style>

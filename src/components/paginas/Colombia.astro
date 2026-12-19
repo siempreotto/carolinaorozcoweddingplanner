@@ -1,0 +1,52 @@
+---
+import Cabecera from './Cabecera.astro';
+import Foto from '../Foto.astro';
+import Marcador from '../Marcador.astro';
+import Formulario from '../Formulario.astro';
+import { paginas } from '../../content/paginas/textos';
+import { inicio } from '../../content/inicio/textos';
+import { nav, contacto } from '../../lib/rutas';
+import type { Lang } from '../../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const x = paginas[lang].colombia;
+const h = inicio[lang];
+const otro = lang === 'es' ? 'en' : 'es';
+const rutaOtro = nav[otro].find((n) => n.id === 'colombia')!.href;
+---
+<main id="contenido">
+  <Cabecera etiqueta={x.etiqueta} h1={x.h1}>
+    <p class="co-lead">{x.lead}</p>
+    <a class="co-enlace" href="#guia">{h.colombia.enlace}</a>
+    <p class="co-nota" lang={otro}>{x.otro} <a class="co-link" href={rutaOtro} hreflang={otro}>{x.otroEnlace}</a></p>
+  </Cabecera>
+
+  <section class="co-imagen-unica co-grid" aria-label={x.fotoAlt}>
+    <Foto src="boda-3/07.jpg" alt={lang === 'es' ? 'Los novios se besan en un sendero entre palmas' : 'The couple kiss on a path among palms'} credito={h.credito} sizes="(min-width: 1024px) 80vw, 100vw" />
+  </section>
+
+  <section class="bloque co-grid" aria-labelledby="co-po">
+    <div class="bloque__cab">
+      <p class="co-etiqueta co-etiqueta--filete">{x.porqueEt}</p>
+      <h2 class="co-h2" data-lineas id="co-po" set:html={x.porqueH} />
+    </div>
+    <div class="bloque__cuerpo">
+      <dl class="datos-tabla">{x.porque.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    </div>
+  </section>
+
+  <section class="co-form-sec co-grid" id="guia" aria-labelledby="co-gu">
+    <div class="co-form-sec__intro">
+      <p class="co-etiqueta co-etiqueta--filete">{x.guiaEt}</p>
+      <h2 class="co-h2" data-lineas id="co-gu" set:html={x.guiaH} />
+      <p class="co-cuerpo">{x.guiaTxt}</p>
+      <Marcador texto={x.guiaPh} r="45" />
+      <p class="co-nota">{lang === 'es' ? '¿Prefieren WhatsApp?' : 'Prefer WhatsApp?'} <a class="co-link" href={contacto.whatsapp[lang]}>{lang === 'es' ? 'Escríbanme aquí' : 'Message me here'}</a></p>
+    </div>
+    <div class="form-col"><Formulario lang={lang} id="fg" tipo="guia" /></div>
+  </section>
+
+  <section class="co-imagen-unica co-grid" aria-label={x.fotoAlt}>
+    <Foto src="boda-3/02.jpg" alt={x.fotoAlt} credito={h.credito} sizes="(min-width: 1024px) 80vw, 100vw" />
+  </section>
+</main>

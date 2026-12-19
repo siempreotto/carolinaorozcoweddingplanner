@@ -1,0 +1,9 @@
+---
+interface Props { etiqueta: string; h1: string; id?: string }
+const { etiqueta, h1, id = 'pg-t' } = Astro.props;
+---
+<header class="pagina-cab co-grid">
+  <p class="co-etiqueta co-fade">{etiqueta}</p>
+  <h1 data-lineas id={id} set:html={h1} />
+  {Astro.slots.has('default') && <div class="pagina-cab__lead co-fade"><slot /></div>}
+</header>
