@@ -1,0 +1,99 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
+import Foto from './Foto.astro';
+import Marcador from './Marcador.astro';
+import { nav } from '../lib/rutas';
+import type { Lang } from '../lib/i18n';
+
+interface Props { boda: CollectionEntry<'bodas'>; lang: Lang }
+const { boda, lang } = Astro.props;
+const d = boda.data;
+const es = lang === 'es';
+const pc = es ? '[por confirmar]' : '[to be confirmed]';
+const pendiente = (v: string) => /^\[.*\]$/.test(v.trim());
+const v = (s: string) => (pendiente(s) ? pc : s);
+const nombres = `${d.pareja[0]} + ${d.pareja[1]}`;
+
+const tx = es
+  ? { boda: 'Boda real', ceremonia: 'Ceremonia en', parroquia: '[parroquia por confirmar]', creditos: 'Créditos', video: `[VIDEO: ${nombres}, 16:9 — crédito: filmmaker por confirmar]`, detalle: `[FOTO: ${nombres}, detalle religioso 4:5 — crédito: por confirmar]`, mano: '[ILUSTRACIÓN A MANO: hoja de palma — pendiente]', sinRelato: '[Historia por confirmar con Carolina: dos o tres frases con sus palabras.]', foto: 'Fotografía', siguiente: 'Siguiente boda', todas: 'Todas las bodas', nota: 'Fotos provisionales' }
+  : { boda: 'Real wedding', ceremonia: 'Ceremony at', parroquia: '[parish to be confirmed]', creditos: 'Credits', video: `[VIDEO: ${nombres}, 16:9 — credit: filmmaker to be confirmed]`, detalle: `[PHOTO: ${nombres}, religious detail 4:5 — credit: to be confirmed]`, mano: '[HAND ILLUSTRATION: palm leaf — pending]', sinRelato: '[Story to be confirmed with Carolina: two or three sentences in her words.]', foto: 'Photography', siguiente: 'Next wedding', todas: 'All weddings', nota: 'Provisional photos' };
+
+const etiquetas = es
+  ? [['planeacion', 'Planeación y coordinación'], ['fotografia', 'Fotografía'], ['pelicula', 'Película'], ['flores', 'Flores'], ['maquillaje', 'Maquillaje'], ['musica', 'Música'], ['lugar', 'Lugar'], ['iglesia', 'Iglesia']]
+  : [['planeacion', 'Planning & coordination'], ['fotografia', 'Photography'], ['pelicula', 'Film'], ['flores', 'Flowers'], ['maquillaje', 'Make-up'], ['musica', 'Music'], ['lugar', 'Venue'], ['iglesia', 'Church']];
+const creditos: Record<string, string> = { planeacion: 'Carolina Orozco', lugar: d.lugar, iglesia: d.iglesia, ...d.creditos };
+
+// Secuencia: las fotos en las posiciones s1–s6 del sistema (en ciclo), con el
+// video y el detalle religioso como marcadores tras las tres primeras.
+type Item = { tipo: 'foto'; f: (typeof d.fotos)[number] } | { tipo: 'ph'; texto: string; r: '169' | '45' };
+const items: Item[] = d.fotos.map((f) => ({ tipo: 'foto' as const, f }));
+items.splice(Math.min(3, items.length), 0, { tipo: 'ph', texto: tx.video, r: '169' }, { tipo: 'ph', texto: tx.detalle, r: '45' });
+const tam: Record<number, string> = { 1: '(min-width: 1024px) 92vw, 100vw', 2: '(min-width: 1024px) 30vw, 90vw', 3: '(min-width: 1024px) 46vw, 100vw', 4: '(min-width: 1024px) 46vw, 100vw', 5: '(min-width: 1024px) 30vw, 90vw', 6: '(min-width: 1024px) 38vw, 90vw' };
+
+const todas = (await getCollection('bodas')).sort((a, b) => a.data.orden - b.data.orden);
+const i = todas.findIndex((b) => b.id === boda.id);
+const sig = todas[(i + 1) % todas.length];
+const base = nav[lang].find((n) => n.id === 'bodas')!.href;
+---
+<main id="contenido">
+<article class="co-historia">
+  <header class="co-historia__cab co-grid">
+    <p class="co-etiqueta co-fade">{tx.boda}</p>
+    <h1 class="co-h1" data-lineas>{d.pareja[0]} <i>+</i> {d.pareja[1]}</h1>
+    <p class="co-historia__meta co-etiqueta co-fade">
+      <span>{v(d.lugar)}</span><span>{v(d.anio)}</span>
+      <span>{tx.ceremonia} {pendiente(d.iglesia) ? tx.parroquia : d.iglesia}</span>
+    </p>
+  </header>
+  <div class="co-grid">
+    <div class="co-historia__relato co-fade">
+      {d.relato ? (
+        <>
+          <p class="co-h3" set:html={d.relato[lang].frase} />
+          <p class="co-cuerpo" set:html={d.relato[lang].cuerpo} />
+        </>
+      ) : <p class="co-cuerpo historia__pendiente">{tx.sinRelato}</p>}
+      {d.nota && <p class="co-nota">{tx.nota}: {es ? 'falta confirmar con Carolina que corresponden a esta boda.' : 'Carolina still has to confirm they belong to this wedding.'}</p>}
+    </div>
+  </div>
+  <div class="co-historia__secuencia co-grid">
+    {items.map((it, n) => {
+      const s = (n % 6) + 1;
+      if (it.tipo === 'ph') return <div class={`s${s} co-mascara`}><Marcador texto={it.texto} r={it.r} /></div>;
+      return <Foto src={it.f.src} alt={it.f[lang]} class={`s${s}${it.f.bn ? ' co-foto--bn' : ''}`} sizes={tam[s]}
+        credito={n === 0 || n === items.length - 1 ? `${tx.foto}: ${v(creditos.fotografia ?? '[x]')}` : undefined} />;
+    })}
+  </div>
+  <footer class="co-historia__creditos co-grid">
+    <h2 class="co-etiqueta co-etiqueta--filete">{tx.creditos}</h2>
+    <dl>
+      {etiquetas.map(([k, et]) => {
+        const val = creditos[k] ?? '[x]';
+        return <div><dt>{et}</dt><dd class:list={{ 'is-pendiente': pendiente(val) }}>{v(val)}</dd></div>;
+      })}
+    </dl>
+    <div class="co-historia__mano"><Marcador texto={tx.mano} r="11" mano /></div>
+  </footer>
+</article>
+<nav class="historia__sig co-grid" aria-label={tx.siguiente}>
+  <a class="historia__sig-enlace" href={`${base}${sig.id}/`}>
+    <span class="co-etiqueta">{tx.siguiente}</span>
+    <span class="historia__sig-nombres">{sig.data.pareja[0]} <i>+</i> {sig.data.pareja[1]}</span>
+  </a>
+  <a class="co-enlace" href={base}>{tx.todas}</a>
+</nav>
+</main>
+
+<style>
+  .historia__pendiente { color: var(--tinta-suave); }
+  .historia__sig { padding-block: var(--esp-96) var(--esp-128); border-top: 1px solid var(--filete); row-gap: var(--esp-32); align-items: end; }
+  .historia__sig-enlace { grid-column: 1 / 9; display: grid; gap: var(--esp-16); text-decoration: none; }
+  .historia__sig-nombres { font-family: var(--font-display); font-size: var(--co-fs-h1, clamp(2.5rem, 1.5rem + 4cqi, 5rem)); line-height: 1; transition: color var(--dur-hover) var(--ease-out-soft); }
+  .historia__sig-nombres i { font-family: var(--font-italica); color: var(--acento-texto); }
+  .historia__sig-enlace:hover .historia__sig-nombres { color: var(--tinta-suave); }
+  .historia__sig .co-enlace { grid-column: 9 / 13; justify-self: end; }
+  @container co (max-width: 767px) {
+    .historia__sig-enlace, .historia__sig .co-enlace { grid-column: 1 / -1; justify-self: start; }
+  }
+</style>

@@ -15,6 +15,15 @@ const bodas = defineCollection({
     orden: z.number().default(99),
     // Nota interna visible en el índice mientras falte confirmar
     nota: z.string().optional(),
+    // Relato en dos o tres frases, como lo cuenta Carolina. El inglés es borrador hasta que ella lo apruebe.
+    relato: z.object({
+      es: z.object({ frase: z.string(), cuerpo: z.string() }),
+      en: z.object({ frase: z.string(), cuerpo: z.string() }),
+    }).optional(),
+    // Secuencia editorial (12–30): ruta en src/assets/fotos, alt ES/EN, blanco y negro opcional
+    fotos: z.array(z.object({ src: z.string(), es: z.string(), en: z.string(), bn: z.boolean().optional() })).default([]),
+    // Créditos: lo que falte queda "[por confirmar]"
+    creditos: z.record(z.string(), z.string()).default({}),
   }),
 });
 

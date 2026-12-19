@@ -1,0 +1,17 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import Historia from '../../../components/Historia.astro';
+import { nav } from '../../../lib/rutas';
+
+export async function getStaticPaths() {
+  return (await getCollection('bodas')).map((boda) => ({ params: { id: boda.id }, props: { boda } }));
+}
+const { boda } = Astro.props;
+const lang = 'es';
+const otro = nav[lang === 'es' ? 'en' : 'es'].find((n) => n.id === 'bodas')!.href;
+const nombres = `${boda.data.pareja[0]} + ${boda.data.pareja[1]}`;
+---
+<Base title={`${nombres} · Boda real · Carolina Orozco`} description={`${nombres}: Boda real · Carolina Orozco`} lang={lang} seccion="bodas" alterna={`${otro}${boda.id}/`}>
+  <Historia boda={boda} lang={lang} />
+</Base>

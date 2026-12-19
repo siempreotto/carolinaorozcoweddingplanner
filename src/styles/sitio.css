@@ -45,3 +45,10 @@ html.menu-abierto .co-whatsapp, html.umbral-activo .co-whatsapp { visibility: hi
 .co-indice__fila picture, .co-indice__marco picture { display: contents; }
 /* El atributo height del <img> pisa el aspect-ratio de la miniatura */
 .co-frame .co-indice__miniatura { height: auto; }
+
+/* Historia: la foto entra con la máscara y se asienta de 1.06 a 1 */
+.co-js .co-historia__secuencia .co-mascara img { transform: scale(1.06); transition: transform var(--dur-revelado) var(--ease-editorial); }
+.co-js .co-historia__secuencia .co-mascara.is-visible img { transform: none; }
+.co-historia__secuencia .co-foto { overflow: hidden; }
+.co-historia__secuencia picture { display: contents; }
+@media (prefers-reduced-motion: reduce) { .co-js .co-historia__secuencia .co-mascara img { transform: none; transition: none; } }
