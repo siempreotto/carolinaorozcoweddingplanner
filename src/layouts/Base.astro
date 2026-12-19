@@ -3,7 +3,7 @@ import '../styles/tokens.css';
 import '../styles/co.css';
 import '../styles/sitio.css';
 import { ClientRouter } from 'astro:transitions';
-import Umbral from '../components/Umbral.astro';
+import EnvelopeIntro from '../components/EnvelopeIntro.astro';
 import Encabezado from '../components/Encabezado.astro';
 import PieDePagina from '../components/PieDePagina.astro';
 import WhatsAppTexto from '../components/WhatsAppTexto.astro';
@@ -44,26 +44,19 @@ const otro = lang === 'es' ? 'en' : 'es';
     <link rel="preload" href="/fonts/LibreCaslonDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/Jost-Variable.woff2" as="font" type="font/woff2" crossorigin />
     <script is:inline>document.documentElement.classList.replace('no-js','js');document.documentElement.classList.add('co-js');</script>
-    {umbral && <script is:inline>
-      (function(){try{var q=new URLSearchParams(location.search),h=document.documentElement;
-        if(q.has('skip')){sessionStorage.setItem('co-umbral','1');return}
-        if(sessionStorage.getItem('co-umbral'))return;
-        if(navigator.webdriver&&!q.has('umbral'))return;
-        if(/bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp/i.test(navigator.userAgent))return;
-        h.classList.add('umbral-activo')}catch(e){}})();
-    </script>}
     <ClientRouter fallback="none" />
     <slot name="head" />
   </head>
   <body>
+    {umbral && <EnvelopeIntro lang={lang} />}
     <div class="co-frame">
       <a class="co-saltar" href="#contenido">{t[lang].saltarContenido}</a>
-      {umbral && <Umbral lang={lang} />}
       {cromo && <Encabezado lang={lang} actual={seccion} alterna={alterna ?? `/${otro}/`} />}
       <slot />
       {cromo && <PieDePagina lang={lang} alterna={alterna ?? `/${otro}/`} />}
       {cromo && <WhatsAppTexto lang={lang} />}
     </div>
+    {umbral && <script is:inline>if(document.body.classList.contains('envelope-active'))document.querySelector('body > .co-frame').inert=true;</script>}
     <div class="co-cortina" aria-hidden="true" transition:persist="cortina"></div>
     <script>
       import { iniciarMovimiento } from '../lib/movimiento';

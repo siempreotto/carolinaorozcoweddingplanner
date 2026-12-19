@@ -21,11 +21,13 @@ export async function iniciarSuave() {
     lenis = new Lenis({ lerp: 0.12, anchors: true });
     const bucle = (t: number) => { lenis!.raf(t); requestAnimationFrame(bucle); };
     requestAnimationFrame(bucle);
-    // El menú y el umbral bloquean el scroll
-    new MutationObserver(() => {
+    // El menú y el sobre bloquean el scroll
+    const mo = new MutationObserver(() => {
       const c = document.documentElement.classList;
-      c.contains('menu-abierto') || c.contains('umbral-activo') ? lenis!.stop() : lenis!.start();
-    }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+      c.contains('menu-abierto') || document.body.classList.contains('envelope-active') ? lenis!.stop() : lenis!.start();
+    });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
   }
   await parallax();
 }

@@ -10,6 +10,7 @@ export const t = {
     umbralPara: 'Para',
     umbralDefecto: 'Una invitación de Carolina Orozco',
     umbralEtiqueta: 'Invitación',
+    umbralUstedes: 'Para ustedes',
     menu: 'Menú', cerrar: 'Cerrar', principal: 'Principal', inicio: 'inicio',
     whatsappCta: '¿Prefieren WhatsApp? Escríbanme aquí',
     pieFrase: 'Las buenas decisiones y los grandes amores <em>se celebran.</em>',
@@ -24,6 +25,7 @@ export const t = {
     umbralPara: 'For',
     umbralDefecto: 'An invitation from Carolina Orozco',
     umbralEtiqueta: 'Invitation',
+    umbralUstedes: 'For you',
     menu: 'Menu', cerrar: 'Close', principal: 'Main', inicio: 'home',
     whatsappCta: 'Prefer WhatsApp? Message me here',
     // Frase del pie, dónde y créditos en inglés: pendientes de aprobación de Carolina

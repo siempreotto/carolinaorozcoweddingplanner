@@ -24,7 +24,7 @@ html.menu-abierto { overflow: hidden; }
   transition: opacity var(--dur-ui) var(--ease-in-out-quiet), transform var(--dur-ui) var(--ease-out-soft), visibility 0s linear var(--dur-ui);
 }
 .co-whatsapp.is-visible { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition-delay: 0s; }
-html.menu-abierto .co-whatsapp, html.umbral-activo .co-whatsapp { visibility: hidden; }
+html.menu-abierto .co-whatsapp, body.envelope-active .co-whatsapp { visibility: hidden; }
 @container co (max-width: 767px) { .co-whatsapp { left: var(--co-margen); right: auto; } }
 @media (prefers-reduced-motion: reduce) {
   .co-header, .co-whatsapp { transition: opacity 200ms linear, visibility 0s; transform: none !important; }

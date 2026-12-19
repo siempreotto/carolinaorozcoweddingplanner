@@ -1,0 +1,167 @@
+---
+/**
+ * EnvelopeIntro: la invitación a pantalla completa que abre el inicio.
+ * Solo se ve con JS (html.js) y cuando el script de abajo marca body.envelope-active.
+ * Sin JS el overlay no se pinta y el home queda igual, siempre en el DOM.
+ */
+import anillosRaw from '../assets/marca/anillos-tinta.svg?raw';
+import logoRaw from '../assets/marca/logotipo-tinta.svg?raw';
+import codigos from '../content/invitaciones/codigos.json';
+import { inicio } from '../content/inicio/textos';
+import { t, type Lang } from '../lib/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t[lang];
+const anillos = anillosRaw
+  .replace(/<title>.*?<\/title>/, '')
+  .replace(/role="img" aria-label="[^"]*"/, 'aria-hidden="true" focusable="false"')
+  .replaceAll('class="ring" fill="#23211E"', 'class="ring" pathLength="1"');
+const logo = logoRaw.replace(/<title>.*?<\/title>/, '').replace(/role="img"[^>]*?(?=>)/, 'aria-hidden="true" focusable="false"');
+const mapa = Object.fromEntries(Object.entries(codigos).filter(([k]) => !k.startsWith('_')));
+const titular = inicio[lang].titulo;
+---
+<div id="threshold" role="dialog" aria-modal="true" aria-labelledby="threshold-nombre"
+     data-codigos={JSON.stringify(mapa)} data-para={s.umbralPara}>
+  <div class="th-col">
+    <p class="co-etiqueta th-eyebrow">{s.umbralDefecto}</p>
+    <h2 id="threshold-nombre" class="th-nombre co-em" data-th-nombre>{s.umbralUstedes}</h2>
+
+    <div class="env" aria-hidden="true">
+      <!-- REEMPLAZAR: foto real de papelería (fondo del sobre) -->
+      <div class="env-back"></div>
+      <!-- REEMPLAZAR: foto real de papelería (tarjeta) -->
+      <div class="env-letter">
+        <span class="env-logo" set:html={logo} />
+        <span class="env-filete"></span>
+        <p class="env-titular" set:html={titular} />
+      </div>
+      <!-- REEMPLAZAR: foto real de papelería (bolsillo) -->
+      <div class="env-front">
+        <svg class="env-lineas" viewBox="0 0 300 200" preserveAspectRatio="none">
+          <path d="M0 0 L150 110 L300 0 M0 200 L150 122 L300 200" vector-effect="non-scaling-stroke" />
+        </svg>
+      </div>
+      <div class="env-flap">
+        <!-- REEMPLAZAR: foto real de papelería (solapa) -->
+        <div class="flap-outer">
+          <svg class="env-lineas" viewBox="0 0 300 110" preserveAspectRatio="none">
+            <path d="M0 0 L150 110 L300 0" vector-effect="non-scaling-stroke" />
+          </svg>
+        </div>
+        <div class="flap-lining">
+          <svg class="env-lineas" viewBox="0 0 300 110" preserveAspectRatio="none">
+            <path d="M0 110 L150 0 L300 110" vector-effect="non-scaling-stroke" />
+          </svg>
+        </div>
+      </div>
+      <div class="env-seal"><span set:html={anillos} /></div>
+    </div>
+
+    <div class="th-acciones">
+      <button class="co-boton th-abrir" type="button" data-th-abrir>{s.umbralAbrir}</button>
+      <button class="th-saltar co-etiqueta" type="button" data-th-saltar>{s.umbralSaltar}</button>
+    </div>
+  </div>
+</div>
+<script is:inline>
+  /* Decide antes de pintar el home: ?sobre=1 fuerza, ?skip=1 omite, una vez por sesión, sin bots */
+  (function(){try{var q=new URLSearchParams(location.search),ok=false;
+    if(q.get('sobre')==='1')ok=true;
+    else if(q.has('skip')){sessionStorage.setItem('co-sobre','1')}
+    else if(!sessionStorage.getItem('co-sobre')&&!/bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|lighthouse/i.test(navigator.userAgent))ok=true;
+    if(ok)document.body.classList.add('envelope-active')}catch(e){}})();
+</script>
+
+<style is:global>
+  #threshold { display: none; }
+  html.js body.envelope-active { overflow: hidden; }
+  html.js body.envelope-active #threshold {
+    display: grid; place-items: center;
+    position: fixed; inset: 0; z-index: 1000;
+    background: var(--cal); color: var(--hierro);
+    padding: var(--esp-24) var(--co-margen, 24px);
+    overflow: hidden;
+  }
+  #threshold[hidden] { display: none !important; }
+  .th-col {
+    display: grid; justify-items: center; text-align: center;
+    gap: clamp(var(--esp-16), 3svh, var(--esp-32));
+    width: min(100%, 520px, calc(44svh * 1.5));
+  }
+  .th-eyebrow { color: var(--tinta-suave); margin: 0; }
+  .th-nombre {
+    margin: 0; font-weight: 400; font-size: clamp(1.5rem, 5vw, 2.25rem); line-height: 1.15;
+    max-width: 22ch; text-wrap: balance;
+  }
+  .th-nombre .th-y { color: var(--acento-texto); font-style: normal; }
+  .th-acciones { display: grid; justify-items: center; gap: var(--esp-8); }
+  .th-saltar {
+    min-height: 44px; min-width: 44px; padding: 0 var(--esp-12);
+    background: none; border: 0; color: var(--tinta-suave); cursor: pointer;
+    text-decoration: underline; text-decoration-color: var(--piedra); text-underline-offset: 6px;
+    transition: color var(--dur-hover) var(--ease-out-soft);
+  }
+  .th-saltar:hover { color: var(--hierro); }
+  #threshold :focus-visible { outline: 2px solid var(--foco); outline-offset: 4px; }
+
+  /* ---------- Sobre en capas: papel plano, filetes de 1px, sin sombras, radio 0 ---------- */
+  .env {
+    --papel: var(--cal-hondo); --linea: var(--piedra);
+    position: relative; width: 100%; aspect-ratio: 3 / 2;
+    perspective: 1200px;
+  }
+  .env > div { position: absolute; }
+  .env-back { inset: 0; background: var(--papel); border: 1px solid var(--linea); z-index: 0; }
+  .env-letter {
+    inset: 6% 7% 8%; z-index: 1; background: var(--cal); border: 1px solid var(--filete);
+    display: grid; align-content: start; justify-items: center; gap: var(--esp-8);
+    padding: 8% 8% 0;
+  }
+  .env-logo { display: block; width: 58%; color: var(--hierro); }
+  .env-logo svg { display: block; width: 100%; height: auto; }
+  .env-filete { width: 32px; height: 1px; background: var(--cera); }
+  .env-titular {
+    margin: 0; font-family: var(--font-display); font-size: clamp(0.8125rem, 2.4vw, 1.0625rem);
+    line-height: 1.25; color: var(--tinta-suave); max-width: 20ch; text-wrap: balance;
+  }
+  .env-front {
+    inset: 0; z-index: 2; background: var(--papel); border: 1px solid var(--linea);
+    clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+  }
+  .env-lineas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .env-lineas path { fill: none; stroke: var(--linea); stroke-width: 1; }
+  .env-flap {
+    left: 0; right: 0; top: 0; height: 55%; z-index: 3;
+    transform-origin: top; transform-style: preserve-3d;
+  }
+  .flap-outer, .flap-lining { position: absolute; inset: 0; backface-visibility: hidden; }
+  .flap-outer { background: var(--papel); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+  /* El forro queda al revés: tras girar 180° su base vuelve a la bisagra y la punta sube */
+  .flap-lining { background: var(--papel); transform: rotateX(180deg); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  .env-seal {
+    left: 50%; top: 55%; z-index: 4; width: clamp(52px, 14vw, 72px); aspect-ratio: 1;
+    translate: -50% -50%; border-radius: 50%; background: var(--selva);
+    display: grid; place-items: center;
+  }
+  .env-seal > span { display: block; width: 52%; }
+  .env-seal svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .env-seal .ring { fill: var(--cera-sobre-selva); stroke: var(--cera-sobre-selva); stroke-width: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    body.envelope-active .env-seal .ring {
+      fill: transparent; stroke-width: 1.6; stroke-dasharray: 1; stroke-dashoffset: 1;
+      animation: th-trazo var(--dur-splash-logo) var(--ease-in-out-quiet) 200ms forwards,
+                 th-relleno var(--dur-ui) var(--ease-in-out-quiet) 1400ms forwards;
+    }
+  }
+  @keyframes th-trazo { to { stroke-dashoffset: 0; } }
+  @keyframes th-relleno { to { fill: var(--cera-sobre-selva); stroke-width: 0; } }
+
+  /* El WhatsApp flotante no compite con la invitación */
+  body.envelope-active .co-whatsapp { visibility: hidden; }
+</style>
+
+<script>
+  import { iniciarSobre } from '../lib/envelope';
+  document.addEventListener('astro:page-load', iniciarSobre);
+</script>

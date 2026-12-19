@@ -71,7 +71,7 @@ export function iniciarMovimiento() {
     quitarScroll = () => { removeEventListener('scroll', enScroll); removeEventListener('resize', enScroll); quitarScroll = null; };
     revisarMascaras();
   };
-  // Mientras el umbral está abierto, el inicio espera a que se cierre
-  if (document.documentElement.classList.contains('umbral-activo')) window.addEventListener('umbral:cerrado', observar, { once: true });
+  // Mientras el sobre está abierto, el inicio espera a que se cierre
+  if (document.body.classList.contains('envelope-active')) window.addEventListener('envelope:cerrado', observar, { once: true });
   else observar();
 }

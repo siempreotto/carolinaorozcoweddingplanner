@@ -12,7 +12,10 @@ npm run build && npm run preview
 - `src/pages/{es,en}/…`: rutas bilingües con `hreflang`. `/` redirige a `/es/`. `/styleguide/`: tokens, contrastes y movimiento.
 - `src/content/bodas/*.mdx`: cada boda (pareja, lugar, iglesia, año, relato ES/EN, fotos con alt ES/EN, créditos). Lo que falte queda «[por confirmar]».
 - `src/content/inicio/textos.ts` y `src/content/paginas/textos.ts`: textos. El español sale del sistema; **el inglés es borrador hasta que Carolina lo apruebe**.
-- `src/content/invitaciones/codigos.json`: códigos `?c=` del sobre de bienvenida (también `?para=Nombre`, `?skip=1`).
+- Sobre de bienvenida (`src/components/EnvelopeIntro.astro` + `src/lib/envelope.ts`): sale en `/es/` y `/en/` una vez por sesión.
+  - `?sobre=1` lo fuerza (pruebas y enlaces de Carolina); `?skip=1` lo omite.
+  - `?para=Ana-y-Luis` → «Para Ana + Luis» (máx. 40 caracteres, solo texto); `?c=CODIGO` usa `src/content/invitaciones/codigos.json`.
+  - Escape y «Saltar» cierran sin animación; con movimiento reducido cierra de inmediato. Sin JS no aparece.
 - `src/assets/fotos/`: fotos reales (las de `boda-2` y `boda-3` llegan a 1024 px; conviene tener originales más grandes).
 
 ## Formularios
