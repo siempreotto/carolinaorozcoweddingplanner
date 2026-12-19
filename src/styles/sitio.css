@@ -4,3 +4,4 @@ body { margin: 0; }
 .co-frame { min-height: 100vh; }
 @media (prefers-reduced-motion: no-preference) { html.lenis, html.lenis body { height: auto; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+[tabindex="-1"]:focus { outline: none; }

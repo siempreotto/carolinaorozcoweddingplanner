@@ -11,8 +11,11 @@ interface Props {
   /** Ruta equivalente en el otro idioma, para hreflang y el selector ES / EN */
   alterna?: string;
   tema?: 'cal' | 'noche';
+  /** Muestra el umbral del sobre (solo inicio) */
+  umbral?: boolean;
 }
-const { title, description = 'Carolina Orozco, wedding planner de bodas por la Iglesia en Colombia.', lang = 'es', alterna, tema = 'cal' } = Astro.props;
+const { title, description = 'Carolina Orozco, wedding planner de bodas por la Iglesia en Colombia.', lang = 'es', alterna, tema = 'cal', umbral = false } = Astro.props;
+import Umbral from '../components/Umbral.astro';
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const otro = lang === 'es' ? 'en' : 'es';
 ---
@@ -30,11 +33,20 @@ const otro = lang === 'es' ? 'en' : 'es';
     <link rel="preload" href="/fonts/LibreCaslonDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/Jost-Variable.woff2" as="font" type="font/woff2" crossorigin />
     <script is:inline>document.documentElement.classList.replace('no-js','js');document.documentElement.classList.add('co-js');</script>
+    {umbral && <script is:inline>
+      (function(){try{var q=new URLSearchParams(location.search),h=document.documentElement;
+        if(q.has('skip')){sessionStorage.setItem('co-umbral','1');return}
+        if(sessionStorage.getItem('co-umbral'))return;
+        if(navigator.webdriver&&!q.has('umbral'))return;
+        if(/bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp/i.test(navigator.userAgent))return;
+        h.classList.add('umbral-activo')}catch(e){}})();
+    </script>}
     <slot name="head" />
   </head>
   <body>
     <div class="co-frame">
       <a class="co-saltar" href="#contenido">{lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}</a>
+      {umbral && <Umbral lang={lang} />}
       <slot />
     </div>
   </body>
