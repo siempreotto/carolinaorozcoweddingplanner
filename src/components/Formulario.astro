@@ -49,13 +49,13 @@ const i = (s: string) => `${id}-${s}`;
   <form class="co-form" action={accion} method="post" enctype={endpoint ? undefined : 'text/plain'} novalidate>
     <input type="hidden" name="tipo" value={tipo} />
     <input type="hidden" name="idioma" value={lang} />
-    <div class="co-campo"><label for={i('n')}>{x.nombres}</label><input id={i('n')} name="nombres" type="text" autocomplete="name" required placeholder={x.nombresPh} aria-describedby={i('n-e')} /><p class="co-campo__error"><span id={i('n-e')}>{x.nombresErr}</span></p><p class="co-campo__ok">{x.ok}</p></div>
+    <div class="co-campo"><label for={i('n')}>{x.nombres}</label><input id={i('n')} name="nombres" type="text" autocomplete="name" required placeholder={x.nombresPh} aria-describedby={i('n-e')} /><p class="co-campo__error" aria-live="polite"><span id={i('n-e')}>{x.nombresErr}</span></p><p class="co-campo__ok">{x.ok}</p></div>
     {tipo === 'guia' ? (
-      <div class="co-campo"><label for={i('e')}>{x.email}</label><input id={i('e')} name="email" type="email" autocomplete="email" required spellcheck="false" aria-describedby={i('e-e')} /><p class="co-campo__error"><span id={i('e-e')}>{x.emailErr}</span></p><p class="co-campo__ok">{x.ok}</p></div>
+      <div class="co-campo"><label for={i('e')}>{x.email}</label><input id={i('e')} name="email" type="email" autocomplete="email" required spellcheck="false" aria-describedby={i('e-e')} /><p class="co-campo__error" aria-live="polite"><span id={i('e-e')}>{x.emailErr}</span></p><p class="co-campo__ok">{x.ok}</p></div>
     ) : (
       <>
         <div class="co-fila-2">
-          <div class="co-campo"><label for={i('e')}>{x.email}</label><input id={i('e')} name="email" type="email" autocomplete="email" required spellcheck="false" aria-describedby={i('e-e')} /><p class="co-campo__error"><span id={i('e-e')}>{x.emailErr}</span></p><p class="co-campo__ok">{x.ok}</p></div>
+          <div class="co-campo"><label for={i('e')}>{x.email}</label><input id={i('e')} name="email" type="email" autocomplete="email" required spellcheck="false" aria-describedby={i('e-e')} /><p class="co-campo__error" aria-live="polite"><span id={i('e-e')}>{x.emailErr}</span></p><p class="co-campo__ok">{x.ok}</p></div>
           <div class="co-campo"><label for={i('w')}>{x.whatsapp}</label><input id={i('w')} name="whatsapp" type="tel" autocomplete="tel" placeholder="+1 305 …" aria-describedby={i('w-a')} /><p class="co-campo__ayuda" id={i('w-a')}>{x.whatsappAyuda}</p></div>
         </div>
         <div class="co-fila-2">
@@ -64,7 +64,7 @@ const i = (s: string) => `${id}-${s}`;
         </div>
         <fieldset class="co-campo"><legend>{x.religiosa}</legend><div class="co-opciones"><label class="co-opcion"><input type="radio" name="religiosa" value="si" checked /> {x.si}</label><label class="co-opcion"><input type="radio" name="religiosa" value="no" /> {x.no}</label></div></fieldset>
         <div class="co-fila-2">
-          <div class="co-campo"><label for={i('i')}>{x.invitados}</label><input id={i('i')} name="invitados" type="number" min="1" inputmode="numeric" placeholder="120" aria-describedby={`${i('i-a')} ${i('i-e')}`} /><p class="co-campo__ayuda" id={i('i-a')}>{x.invitadosAyuda}</p><p class="co-campo__error"><span id={i('i-e')}>{x.invitadosErr}</span></p></div>
+          <div class="co-campo"><label for={i('i')}>{x.invitados}</label><input id={i('i')} name="invitados" type="number" min="1" inputmode="numeric" placeholder="120" aria-describedby={`${i('i-a')} ${i('i-e')}`} /><p class="co-campo__ayuda" id={i('i-a')}>{x.invitadosAyuda}</p><p class="co-campo__error" aria-live="polite"><span id={i('i-e')}>{x.invitadosErr}</span></p></div>
           <div class="co-campo"><label for={i('p')}>{x.rango}</label><select id={i('p')} name="rango"><option>{x.conversar}</option><option>{x.r1}</option><option>{x.r2}</option><option>{x.r3}</option></select></div>
         </div>
         <div class="co-campo"><label for={i('m')}>{x.mensaje}</label><textarea id={i('m')} name="mensaje" placeholder={x.mensajePh}></textarea></div>

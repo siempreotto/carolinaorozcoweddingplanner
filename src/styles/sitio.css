@@ -2,7 +2,6 @@
 html { background: var(--cal); }
 body { margin: 0; }
 .co-frame { min-height: 100vh; }
-@media (prefers-reduced-motion: no-preference) { html.lenis, html.lenis body { height: auto; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 [tabindex="-1"]:focus { outline: none; }
 
@@ -93,3 +92,17 @@ html.menu-abierto .co-whatsapp, html.umbral-activo .co-whatsapp { visibility: hi
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
+
+/* Auditoría (Web Interface Guidelines) */
+/* El encabezado fijo no tapa anclas ni el elemento con foco */
+html { scroll-padding-top: 96px; }
+a, button, summary, label, input, select, textarea { touch-action: manipulation; }
+/* <select> nativo con colores explícitos (modo oscuro de Windows) */
+.co-campo select { background-color: var(--cal); color: var(--hierro); }
+.co-campo select option { background-color: var(--cal); color: var(--hierro); }
+@media (pointer: fine) { html { overscroll-behavior-y: none; } }
+/* Superficies del navegador con la paleta */
+::selection { background: var(--marcador); color: var(--hierro); }
+.co-sobre-selva ::selection { background: var(--cera-sobre-selva); color: var(--selva); }
+input, textarea { caret-color: var(--acento-texto); }
+html { scrollbar-color: var(--piedra) var(--cal); accent-color: var(--selva); }

@@ -1,0 +1,28 @@
+# Carolina Orozco · Wedding planner
+
+Sitio en Astro + TypeScript sobre el sistema de diseño «Carolina Orozco» (tokens y `co.css` copiados tal cual en `src/styles/`).
+
+```bash
+npm install
+npm run dev      # http://localhost:4321
+npm run build && npm run preview
+```
+
+## Estructura
+- `src/pages/{es,en}/…`: rutas bilingües con `hreflang`. `/` redirige a `/es/`. `/styleguide/`: tokens, contrastes y movimiento.
+- `src/content/bodas/*.mdx`: cada boda (pareja, lugar, iglesia, año, relato ES/EN, fotos con alt ES/EN, créditos). Lo que falte queda «[por confirmar]».
+- `src/content/inicio/textos.ts` y `src/content/paginas/textos.ts`: textos. El español sale del sistema; **el inglés es borrador hasta que Carolina lo apruebe**.
+- `src/content/invitaciones/codigos.json`: códigos `?c=` del sobre de bienvenida (también `?para=Nombre`, `?skip=1`).
+- `src/assets/fotos/`: fotos reales (las de `boda-2` y `boda-3` llegan a 1024 px; conviene tener originales más grandes).
+
+## Formularios
+Sin servicio configurado, «Escríbeme» y la guía abren el correo de la persona con el mensaje escrito (y sin JS funcionan por `mailto:`). Para envío real, definan `PUBLIC_FORM_ENDPOINT` (Formspree, Basin o una función propia que acepte `POST` con `FormData` y responda 2xx) y vuelvan a compilar.
+
+## Movimiento
+Entradas del sistema (`co-mascara`, `co-fade`, titulares por líneas), cortina entre páginas y sobre de bienvenida. Lenis y el parallax de GSAP se cargan solo en escritorio, sin movimiento reducido ni ahorro de datos. Con `prefers-reduced-motion` todo queda en fundidos de 200 ms.
+
+## Vista previa autocontenida
+`python3 scripts/vista-previa.py` genera en `vista/` copias de algunas páginas con estilos e imágenes dentro (sin JS), para revisarlas sin servidor.
+
+## Pendiente de Carolina (no se inventó)
+Textos en inglés (incluidos sobre y pie) · foto suya y de la papelería del sobre · firma escaneada · ilustraciones a mano · testimonios reales · video · confirmar qué fotos son de qué boda, lugares, años, iglesias y créditos de proveedores · rangos de inversión · contenido y PDF de la guía «Casarse en Colombia» · crédito de diseño del sitio.
