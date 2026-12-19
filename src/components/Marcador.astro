@@ -1,0 +1,5 @@
+---
+interface Props { texto: string; r?: '45' | '23' | '32' | '169' | '11'; mano?: boolean; class?: string }
+const { texto, r = '32', mano = false, class: cls } = Astro.props;
+---
+<div class:list={['co-ph', `r-${r}`, { 'co-ph--mano': mano }, cls]} role="img" aria-label={`Marcador: ${texto}`}><span class="co-ph__txt">{texto}</span></div>

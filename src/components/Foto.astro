@@ -1,0 +1,18 @@
+---
+import { Picture } from 'astro:assets';
+import { foto } from '../lib/fotos';
+interface Props {
+  src: string; alt: string; credito?: string;
+  sizes?: string; widths?: number[]; class?: string; mascara?: boolean;
+  prioridad?: boolean; imgClass?: string;
+}
+const { src, alt, credito, sizes = '(min-width: 1024px) 70vw, 100vw', widths, class: cls, mascara = true, prioridad = false, imgClass } = Astro.props;
+const img = foto(src);
+const anchos = (widths ?? [480, 768, 1024, 1440, 1920]).filter((w) => w <= img.width);
+if (!anchos.includes(img.width) && img.width < 1920) anchos.push(img.width);
+---
+<figure class:list={['co-foto', { 'co-mascara': mascara }, cls]}>
+  <Picture src={img} alt={alt} formats={['avif', 'webp']} widths={anchos} sizes={sizes} quality={72}
+    loading={prioridad ? 'eager' : 'lazy'} fetchpriority={prioridad ? 'high' : undefined} decoding="async" class={imgClass} />
+  {credito && <figcaption class="co-foto__credito">{credito}</figcaption>}
+</figure>

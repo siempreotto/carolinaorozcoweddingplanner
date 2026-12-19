@@ -37,3 +37,11 @@ html.menu-abierto .co-whatsapp, html.umbral-activo .co-whatsapp { visibility: hi
   .co-pie__cols { grid-template-columns: minmax(0, 1fr); }
 }
 .co-pie__cols a { overflow-wrap: anywhere; }
+
+/* co.css: ".co-frame a{color:inherit}" gana a .co-boton en enlaces */
+.co-frame a.co-boton { color: var(--cal); }
+.co-frame a.co-boton:hover { color: var(--hierro); }
+/* <Picture> envuelve el img: que el <picture> no rompa la rejilla */
+.co-indice__fila picture, .co-indice__marco picture { display: contents; }
+/* El atributo height del <img> pisa el aspect-ratio de la miniatura */
+.co-frame .co-indice__miniatura { height: auto; }
