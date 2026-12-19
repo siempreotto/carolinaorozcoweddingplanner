@@ -5,3 +5,35 @@ body { margin: 0; }
 @media (prefers-reduced-motion: no-preference) { html.lenis, html.lenis body { height: auto; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 [tabindex="-1"]:focus { outline: none; }
+
+/* Encabezado fijo que se oculta al bajar y vuelve al subir */
+.co-header { position: sticky; top: 0; z-index: 60; background: var(--cal); transition: transform var(--dur-ui) var(--ease-out-soft); }
+.co-header.is-oculto { transform: translateY(-100%); }
+html.menu-abierto { overflow: hidden; }
+@container co (max-width: 1023px) {
+  .co-header.is-abierto .co-menu { height: calc(100svh - 77px); min-height: 0; overflow-y: auto; }
+}
+
+/* WhatsApp en texto: aparece después del primer viewport, sin ícono flotante */
+.co-whatsapp {
+  position: fixed; right: var(--co-margen); bottom: var(--esp-16); z-index: 50;
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--esp-12);
+  background: var(--cal); color: var(--hierro); text-decoration: none; border: 1px solid var(--filete);
+  background-image: linear-gradient(var(--cera), var(--cera)); background-repeat: no-repeat;
+  background-size: calc(100% - 2 * var(--esp-12)) 1px; background-position: var(--esp-12) calc(100% - 10px);
+  opacity: 0; transform: translateY(var(--desplaza-entrada)); pointer-events: none; visibility: hidden;
+  transition: opacity var(--dur-ui) var(--ease-in-out-quiet), transform var(--dur-ui) var(--ease-out-soft), visibility 0s linear var(--dur-ui);
+}
+.co-whatsapp.is-visible { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition-delay: 0s; }
+html.menu-abierto .co-whatsapp, html.umbral-activo .co-whatsapp { visibility: hidden; }
+@container co (max-width: 767px) { .co-whatsapp { left: var(--co-margen); right: auto; } }
+@media (prefers-reduced-motion: reduce) {
+  .co-header, .co-whatsapp { transition: opacity 200ms linear, visibility 0s; transform: none !important; }
+  .co-cortina { display: none; }
+}
+
+/* Pie: una columna en móvil angosto; el correo y el usuario de Instagram no caben en dos */
+@container co (max-width: 559px) {
+  .co-pie__cols { grid-template-columns: minmax(0, 1fr); }
+}
+.co-pie__cols a { overflow-wrap: anywhere; }

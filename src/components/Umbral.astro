@@ -157,5 +157,5 @@ const mapa = Object.fromEntries(Object.entries(codigos).filter(([k]) => !k.start
 
 <script>
   import { iniciarUmbral } from '../lib/umbral';
-  iniciarUmbral();
+  document.addEventListener('astro:page-load', iniciarUmbral);
 </script>

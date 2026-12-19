@@ -1,0 +1,44 @@
+---
+import logoTinta from '../assets/marca/logotipo-tinta.svg?url';
+import logoCrema from '../assets/marca/logotipo-crema.svg?url';
+import { t, type Lang } from '../lib/i18n';
+import { nav, contacto } from '../lib/rutas';
+
+interface Props { lang: Lang; actual?: string; alterna: string }
+const { lang, actual, alterna } = Astro.props;
+const s = t[lang];
+const items = nav[lang];
+const esUrl = lang === 'es' ? `/${lang}/` : alterna;
+---
+<header class="co-header" data-encabezado>
+  <div class="co-header__barra">
+    <a class="co-header__marca" href={`/${lang}/`} aria-label={`Caro Orozco, ${s.inicio}`}>
+      <img class="co-solo-dia" src={logoTinta} alt="" width="200" height="29" />
+      <img class="co-solo-noche" src={logoCrema} alt="" width="200" height="29" />
+    </a>
+    <nav class="co-header__nav" aria-label={s.principal}>
+      {items.map((i) => (
+        <a href={i.href} class:list={{ 'is-cta': i.cta }} aria-current={actual === i.id ? 'page' : undefined} data-nav={i.id}>{i.label}</a>
+      ))}
+    </nav>
+    <div class="co-header__idioma">
+      <a href={lang === 'es' ? '#' : alterna} hreflang="es" lang="es" aria-current={lang === 'es' ? 'true' : undefined} data-idioma="es">ES</a>
+      <span aria-hidden="true">/</span>
+      <a href={lang === 'en' ? '#' : alterna} hreflang="en" lang="en" aria-current={lang === 'en' ? 'true' : undefined} data-idioma="en">EN</a>
+    </div>
+    <button class="co-header__menu" type="button" aria-expanded="false" aria-controls="menu-movil" data-menu-boton data-menu={s.menu} data-cerrar={s.cerrar}>{s.menu}</button>
+  </div>
+  <nav class="co-menu" id="menu-movil" aria-label={s.menu}>
+    <ol>
+      {items.map((i) => <li><a href={i.href} aria-current={actual === i.id ? 'page' : undefined} data-nav={i.id} set:html={i.menu ?? i.label} /></li>)}
+    </ol>
+    <div class="co-menu__pie">
+      <p class="co-nota"><a href={contacto.whatsapp[lang]}>WhatsApp</a> · <a href={contacto.instagram}>Instagram</a></p>
+      <p class="co-etiqueta">
+        {lang === 'es' ? <span aria-current="true">ES</span> : <a href={alterna} lang="es" hreflang="es" data-idioma="es">ES</a>}
+        {' / '}
+        {lang === 'en' ? <span aria-current="true">EN</span> : <a href={alterna} lang="en" hreflang="en" data-idioma="en">EN</a>}
+      </p>
+    </div>
+  </nav>
+</header>

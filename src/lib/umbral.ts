@@ -9,10 +9,24 @@ export function limpiarNombre(v: string | null): string {
   return v.replace(/[\u0000-\u001f\u007f<>{}\[\]\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40);
 }
 
+/** Misma regla que el script del <head>; se repite tras una navegación con el router */
+function deberiaMostrar(): boolean {
+  try {
+    const q = new URLSearchParams(location.search);
+    if (q.has('skip')) { sessionStorage.setItem(CLAVE, '1'); return false; }
+    if (sessionStorage.getItem(CLAVE)) return false;
+    if (navigator.webdriver && !q.has('umbral')) return false;
+    if (/bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp/i.test(navigator.userAgent)) return false;
+    return true;
+  } catch { return false; }
+}
+
 export function iniciarUmbral() {
   const raiz = document.documentElement;
   const el = document.querySelector<HTMLElement>('[data-umbral]');
-  if (!el || !raiz.classList.contains('umbral-activo')) { el?.remove(); return; }
+  if (!el) { raiz.classList.remove('umbral-activo'); return; }
+  if (!raiz.classList.contains('umbral-activo') && deberiaMostrar()) raiz.classList.add('umbral-activo');
+  if (!raiz.classList.contains('umbral-activo')) { el.remove(); return; }
 
   const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fuera = [...document.querySelectorAll<HTMLElement>('body > .co-frame > *:not([data-umbral])')];

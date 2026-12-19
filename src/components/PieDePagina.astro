@@ -1,0 +1,28 @@
+---
+import logoCrema from '../assets/marca/logotipo-crema.svg?url';
+import { t, type Lang } from '../lib/i18n';
+import { contacto } from '../lib/rutas';
+interface Props { lang: Lang; alterna: string }
+const { lang, alterna } = Astro.props;
+const s = t[lang];
+---
+<footer class="co-pie co-sobre-selva">
+  <div class="co-pie__cuerpo co-grid">
+    <p class="co-pie__frase" set:html={s.pieFrase} />
+    <div class="co-pie__cols">
+      <div><p class="co-etiqueta">{s.escribeme}</p><p><a href={`mailto:${contacto.email}`}>{contacto.email}</a></p></div>
+      <div><p class="co-etiqueta">WhatsApp</p><p><a href={contacto.whatsapp[lang]}>{contacto.whatsappNumero}</a></p></div>
+      <div><p class="co-etiqueta">Instagram</p><p><a href={contacto.instagram}>{contacto.instagramUsuario}</a></p></div>
+      <div><p class="co-etiqueta">{s.pieDonde}</p><p>{s.pieDondeTxt}</p></div>
+    </div>
+    <div class="co-pie__base">
+      <img src={logoCrema} alt="Caro Orozco" width="152" height="22" loading="lazy" />
+      <p>{s.pieCreditos}</p>
+      <p>
+        {lang === 'es' ? <span aria-current="true">ES</span> : <a href={alterna} lang="es" hreflang="es" style="color:inherit">ES</a>}
+        {' / '}
+        {lang === 'en' ? <span aria-current="true">EN</span> : <a href={alterna} lang="en" hreflang="en" style="color:inherit">EN</a>}
+      </p>
+    </div>
+  </div>
+</footer>

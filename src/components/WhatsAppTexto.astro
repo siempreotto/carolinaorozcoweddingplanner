@@ -1,0 +1,7 @@
+---
+import { t, type Lang } from '../lib/i18n';
+import { contacto } from '../lib/rutas';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<a class="co-whatsapp co-nota" href={contacto.whatsapp[lang]} data-whatsapp rel="noopener">{t[lang].whatsappCta}</a>
