@@ -67,8 +67,15 @@ const otro = lang === 'es' ? 'en' : 'es';
     <script>
       import { iniciarMovimiento } from '../lib/movimiento';
       import { iniciarCromo, instalarCromo } from '../lib/cromo';
+      import { iniciarSuave, alCambiarPagina } from '../lib/suave';
       instalarCromo();
-      document.addEventListener('astro:page-load', () => { iniciarCromo(); iniciarMovimiento(); });
+      document.addEventListener('astro:after-swap', alCambiarPagina);
+      document.addEventListener('astro:page-load', () => {
+        iniciarCromo(); iniciarMovimiento();
+        // Lenis y GSAP, cuando el navegador quede libre
+        const idle = (window as any).requestIdleCallback || ((f: () => void) => setTimeout(f, 200));
+        idle(() => iniciarSuave());
+      });
     </script>
   </body>
 </html>

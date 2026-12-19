@@ -88,3 +88,8 @@ html.menu-abierto .co-whatsapp, html.umbral-activo .co-whatsapp { visibility: hi
 .preguntas summary:focus-visible { outline: 2px solid var(--foco); outline-offset: 3px; }
 .preguntas details > div { padding-bottom: var(--esp-24); max-width: 38rem; display: grid; gap: var(--esp-12); }
 @container co (max-width: 767px) { .co-form__envio .co-boton { flex: 1 1 100%; } }
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
