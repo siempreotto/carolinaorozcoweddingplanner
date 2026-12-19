@@ -1,0 +1,90 @@
+/* Carolina Orozco — generated from tokens.json */
+@font-face { font-family: "Libre Caslon Display"; src: url("/fonts/LibreCaslonDisplay-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Libre Caslon Text"; src: url("/fonts/LibreCaslonText-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Jost"; src: url("/fonts/Jost-Variable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+:root, [data-theme="cal"] {
+  --cal: #f2eee6;
+  --cal-hondo: #e9e3d8;
+  --hierro: #23211e;
+  --tinta-suave: #655e54;
+  --piedra: #a49c8f;
+  --filete: rgba(35, 33, 30, 0.18);
+  --selva: #2f4a3a;
+  --sobre-selva: #f2eee6;
+  --suave-sobre-selva: #c9c1b2;
+  --cera: #b08a4e;
+  --acento-texto: #7e6030;
+  --cera-sobre-selva: #d2b98a;
+  --foco: #2f4a3a;
+  --error: #8c3a24;
+  --exito: #2f4a3a;
+  --marcador: #ddd6ca;
+}
+[data-theme="noche"] {
+  --cal: #16130f;
+  --cal-hondo: #201c17;
+  --hierro: #ede6d8;
+  --tinta-suave: #b5ac9c;
+  --piedra: #5e574d;
+  --filete: rgba(237, 230, 216, 0.16);
+  --selva: #2f4a3a;
+  --sobre-selva: #f2eee6;
+  --suave-sobre-selva: #c9c1b2;
+  --cera: #b89b62;
+  --acento-texto: #b89b62;
+  --cera-sobre-selva: #d2b98a;
+  --foco: #b89b62;
+  --error: #e3957c;
+  --exito: #a7c4ae;
+  --marcador: #2a251f;
+}
+:root {
+  --esp-4: 4px;
+  --esp-8: 8px;
+  --esp-12: 12px;
+  --esp-16: 16px;
+  --esp-24: 24px;
+  --esp-32: 32px;
+  --esp-48: 48px;
+  --esp-64: 64px;
+  --esp-96: 96px;
+  --esp-128: 128px;
+  --esp-160: 160px;
+  --esp-224: 224px;
+  --radio-0: 0px;
+  --radio-input: 2px;
+  --sombra-ninguna: none;
+  --ancho-max: 1440px;
+  --margen-movil: 24px;
+  --margen-escritorio: 64px;
+  --medianil: 24px;
+  --bp-movil: 375px;
+  --bp-tableta: 768px;
+  --bp-escritorio: 1024px;
+  --bp-amplio: 1440px;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-editorial: cubic-bezier(0.2, 1, 0.2, 1);
+  --ease-in-out-quiet: cubic-bezier(0.33, 0, 0.2, 1);
+  --ease-in-out-strong: cubic-bezier(0.87, 0, 0.13, 1);
+  --dur-hover: 170ms;
+  --dur-ui: 320ms;
+  --dur-entrada: 800ms;
+  --dur-revelado: 1100ms;
+  --dur-crossfade: 3000ms;
+  --dur-splash-logo: 1200ms;
+  --stagger-lineas: 80ms;
+  --desplaza-entrada: 20px;
+  --font-display: "Libre Caslon Display", "Libre Caslon Text", Georgia, serif;
+  --font-italica: "Libre Caslon Text", Georgia, serif;
+  --font-sans: Jost, "Hanken Grotesk", system-ui, sans-serif;
+}
+.display-hero { font-family: var(--font-display); font-size: 160px; line-height: 0.92; font-weight: 400; letter-spacing: -0.015em; }
+.display-1 { font-family: var(--font-display); font-size: 67px; line-height: 1.04; font-weight: 400; letter-spacing: -0.01em; }
+.display-2 { font-family: var(--font-display); font-size: 50px; line-height: 1.08; font-weight: 400; letter-spacing: -0.005em; }
+.display-3 { font-family: var(--font-display); font-size: 38px; line-height: 1.15; font-weight: 400; }
+.numeral { font-family: var(--font-display); font-size: 120px; line-height: 0.9; font-weight: 400; }
+.cita { font-family: var(--font-italica); font-size: 44px; line-height: 1.2; font-weight: 400; font-style: italic; }
+.lead { font-family: var(--font-sans); font-size: 21px; line-height: 1.55; font-weight: 350; }
+.cuerpo { font-family: var(--font-sans); font-size: 18px; line-height: 1.62; font-weight: 400; }
+.etiqueta { font-family: var(--font-sans); font-size: 12px; line-height: 1.4; font-weight: 500; letter-spacing: 0.16em; }
+.nota { font-family: var(--font-sans); font-size: 14px; line-height: 1.5; font-weight: 400; }

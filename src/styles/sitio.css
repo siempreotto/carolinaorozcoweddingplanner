@@ -1,0 +1,6 @@
+/* Ajustes del sitio sobre co.css (sistema de diseño). Nada de colores, radios ni sombras nuevos. */
+html { background: var(--cal); }
+body { margin: 0; }
+.co-frame { min-height: 100vh; }
+@media (prefers-reduced-motion: no-preference) { html.lenis, html.lenis body { height: auto; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

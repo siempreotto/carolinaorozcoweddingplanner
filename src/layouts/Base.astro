@@ -1,0 +1,41 @@
+---
+import '../styles/tokens.css';
+import '../styles/co.css';
+import '../styles/sitio.css';
+import favicon from '../assets/marca/anillos-verde.svg?url';
+
+interface Props {
+  title: string;
+  description?: string;
+  lang?: 'es' | 'en';
+  /** Ruta equivalente en el otro idioma, para hreflang y el selector ES / EN */
+  alterna?: string;
+  tema?: 'cal' | 'noche';
+}
+const { title, description = 'Carolina Orozco, wedding planner de bodas por la Iglesia en Colombia.', lang = 'es', alterna, tema = 'cal' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const otro = lang === 'es' ? 'en' : 'es';
+---
+<!doctype html>
+<html lang={lang} data-theme={tema} class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {alterna && <link rel="alternate" hreflang={lang} href={canonical} />}
+    {alterna && <link rel="alternate" hreflang={otro} href={new URL(alterna, Astro.site)} />}
+    <link rel="icon" href={favicon} type="image/svg+xml" />
+    <link rel="preload" href="/fonts/LibreCaslonDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/Jost-Variable.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>document.documentElement.classList.replace('no-js','js');document.documentElement.classList.add('co-js');</script>
+    <slot name="head" />
+  </head>
+  <body>
+    <div class="co-frame">
+      <a class="co-saltar" href="#contenido">{lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}</a>
+      <slot />
+    </div>
+  </body>
+</html>

@@ -1,0 +1,193 @@
+---
+import Base from '../layouts/Base.astro';
+import logoTinta from '../assets/marca/logotipo-tinta.svg?raw';
+import logoCrema from '../assets/marca/logotipo-crema.svg?raw';
+import logoVerde from '../assets/marca/logotipo-verde.svg?raw';
+import anillos from '../assets/marca/anillos-tinta.svg?raw';
+
+// Ratios WCAG calculados en build a partir de los hex de tokens.css
+const lum = (hex: string) => {
+  const c = hex.replace('#', '').match(/../g)!.map((h) => parseInt(h, 16) / 255)
+    .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+};
+const ratio = (a: string, b: string) => {
+  const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m);
+  return (x + 0.05) / (y + 0.05);
+};
+const veredicto = (r: number, decorativo = false) =>
+  decorativo ? 'solo decorativo' : r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : r >= 3 ? 'AA grande' : 'no texto';
+
+const dia = { cal: '#f2eee6', 'cal-hondo': '#e9e3d8', hierro: '#23211e', 'tinta-suave': '#655e54', piedra: '#a49c8f', selva: '#2f4a3a', cera: '#b08a4e', 'acento-texto': '#7e6030', 'cera-sobre-selva': '#d2b98a', foco: '#2f4a3a', error: '#8c3a24', marcador: '#ddd6ca' };
+const noche = { cal: '#16130f', 'cal-hondo': '#201c17', hierro: '#ede6d8', 'tinta-suave': '#b5ac9c', piedra: '#5e574d', selva: '#2f4a3a', cera: '#b89b62', 'acento-texto': '#b89b62', 'cera-sobre-selva': '#d2b98a', foco: '#b89b62', error: '#e3957c', marcador: '#2a251f' };
+const usos: Record<string, string> = { cal: 'fondo', 'cal-hondo': 'fondo alterno', hierro: 'texto', 'tinta-suave': 'texto secundario', piedra: 'bordes y filetes', selva: 'sección guía, pie', cera: 'solo decorativo', 'acento-texto': 'nombres con +', 'cera-sobre-selva': 'acento sobre selva', foco: 'anillo de foco', error: 'errores', marcador: 'placeholders' };
+const decorativos = new Set(['cal', 'cal-hondo', 'piedra', 'cera', 'marcador', 'selva', 'cera-sobre-selva']);
+const fila = (pal: Record<string, string>) => Object.entries(pal).map(([k, v]) => {
+  const fondo = k === 'cera-sobre-selva' ? pal.selva : pal.cal;
+  const r = ratio(v, fondo);
+  return { k, v, r: r.toFixed(2), sobre: k === 'cera-sobre-selva' ? 'selva' : 'cal', ver: veredicto(r, decorativos.has(k) && k !== 'cera-sobre-selva') };
+});
+const espacios = [4, 8, 12, 16, 24, 32, 48, 64, 96, 128, 160, 224];
+const curvas = ['ease-out-soft', 'ease-editorial', 'ease-in-out-quiet', 'ease-in-out-strong'];
+const duraciones = [['dur-hover', 170], ['dur-ui', 320], ['dur-entrada', 800], ['dur-revelado', 1100], ['dur-splash-logo', 1200], ['dur-crossfade', 3000]];
+---
+<Base title="Styleguide · Carolina Orozco" description="Tokens del sistema de diseño en vivo.">
+  <main id="contenido" class="sg">
+    <header class="co-grid sg-cab">
+      <div class="sg-logo" set:html={logoTinta} aria-label="Carolina Orozco" role="img" />
+      <p class="co-etiqueta co-etiqueta--filete">Styleguide · paso 1</p>
+      <h1 class="co-h1">Capilla y <em>trópico</em>.</h1>
+      <p class="co-lead">Tokens leídos de <code>tokens.css</code> y componentes de <code>co.css</code>, tal como vienen del sistema de diseño. Nada aquí se inventa: si un valor cambia, cambia en el sistema.</p>
+    </header>
+
+    <section class="co-grid sg-sec" aria-labelledby="t-color">
+      <h2 id="t-color" class="co-h2 sg-tit">Color</h2>
+      {[['Día', dia, 'cal'], ['Noche', noche, 'noche']].map(([nombre, pal, tema]) => (
+        <div class="sg-paleta" data-theme={tema}>
+          <p class="co-etiqueta">{nombre}</p>
+          <ul class="sg-swatches" role="list">
+            {fila(pal as Record<string, string>).map((c) => (
+              <li>
+                <span class="sg-chip" style={`background:${c.v}`} />
+                <span class="sg-nombre">{c.k}</span>
+                <span class="co-nota">{c.v} · {usos[c.k]}</span>
+                {c.k !== 'cal' && <span class="co-nota">{c.r}:1 sobre {c.sobre} · <strong>{c.ver}</strong></span>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+
+    <section class="co-grid sg-sec" aria-labelledby="t-tipo">
+      <h2 id="t-tipo" class="co-h2 sg-tit">Tipografía</h2>
+      <div class="sg-tipo">
+        <p class="co-etiqueta">H1 · Libre Caslon Display</p>
+        <p class="co-h1">Bodas por la Iglesia en Colombia.</p>
+        <p class="co-etiqueta">H2 con itálica · Libre Caslon Text</p>
+        <p class="co-h2">Una misa que <em>se siente</em> suya.</p>
+        <p class="co-etiqueta">H3</p>
+        <p class="co-h3">El aguacate, Hacienda en Rionegro</p>
+        <p class="co-etiqueta">Lead · Jost 350</p>
+        <p class="co-lead">Más de 10 años organizando bodas por la Iglesia: el curso prematrimonial, la parroquia, el padre y la fiesta, en el mismo calendario.</p>
+        <p class="co-etiqueta">Cuerpo · Jost</p>
+        <p class="co-cuerpo">Les ayudo con cada trámite de la Iglesia y con cada proveedor, para que el día de la boda ustedes solo tengan que llegar. Escribo en primera persona y les hablo de ustedes.</p>
+        <p class="co-etiqueta">Etiqueta · +0.16em</p>
+        <p class="co-etiqueta">Medellín · Cartagena · Bogotá · Cali</p>
+        <p class="co-etiqueta">Nombres de pareja</p>
+        <p class="co-h3">Juanita <span class="sg-mas">+</span> José</p>
+      </div>
+    </section>
+
+    <section class="co-grid sg-sec" aria-labelledby="t-esp">
+      <h2 id="t-esp" class="co-h2 sg-tit">Espacio, radio y sombra</h2>
+      <ul class="sg-esp" role="list">
+        {espacios.map((e) => <li><span class="sg-barra" style={`width:${e}px`} /><span class="co-nota">--esp-{e}</span></li>)}
+      </ul>
+      <div class="sg-radios">
+        <div class="sg-caja"><span class="co-nota">radio 0 · sin sombra</span></div>
+        <label class="sg-input-demo"><span class="co-etiqueta">Input · radio 2px</span><input type="text" value="Juanita + José" /></label>
+        <button class="co-boton" type="button">Escríbeme</button>
+        <a class="co-enlace" href="#t-esp">Ver la boda</a>
+      </div>
+    </section>
+
+    <section class="co-grid sg-sec" aria-labelledby="t-mov">
+      <h2 id="t-mov" class="co-h2 sg-tit">Movimiento</h2>
+      <p class="co-cuerpo sg-ancho">Cada fila revela la misma palabra con máscara, su curva y <code>--dur-revelado</code>. Con <code>prefers-reduced-motion</code> todo queda quieto.</p>
+      <ul class="sg-curvas" role="list">
+        {curvas.map((c) => (
+          <li>
+            <span class="co-etiqueta">--{c}</span>
+            <span class="sg-pista"><span class="sg-palabra co-h3" style={`--curva:var(--${c})`}>Bendición</span></span>
+          </li>
+        ))}
+      </ul>
+      <button class="co-boton sg-repetir" type="button" data-repetir>Repetir</button>
+      <ul class="sg-dur" role="list">
+        {duraciones.map(([n, ms]) => <li><span class="co-etiqueta">--{n}</span><span class="co-nota">{ms}ms</span></li>)}
+        <li><span class="co-etiqueta">--stagger-lineas</span><span class="co-nota">80ms</span></li>
+        <li><span class="co-etiqueta">--desplaza-entrada</span><span class="co-nota">20px</span></li>
+      </ul>
+    </section>
+
+    <section class="co-grid sg-sec" aria-labelledby="t-logo">
+      <h2 id="t-logo" class="co-h2 sg-tit">Logotipo e isotipo</h2>
+      <div class="sg-logos">
+        <div class="sg-logo-caja" data-theme="cal"><div set:html={logoTinta} /></div>
+        <div class="sg-logo-caja sg-sobre-selva"><div set:html={logoCrema} /></div>
+        <div class="sg-logo-caja" style="background:var(--cal-hondo)"><div set:html={logoVerde} /></div>
+        <div class="sg-logo-caja sg-iso"><div set:html={anillos} /></div>
+      </div>
+    </section>
+
+    <section class="co-grid sg-sec" aria-labelledby="t-ph">
+      <h2 id="t-ph" class="co-h2 sg-tit">Marcadores</h2>
+      <p class="co-cuerpo sg-ancho">Todo lo que falta confirmar con Carolina se ve así: claro, sin imitar una foto.</p>
+      <div class="sg-phs">
+        <div class="co-ph r-45"><span class="co-ph__txt">[FOTO: sobre y papelería de Carolina — pendiente]</span></div>
+        <div class="co-ph r-23"><span class="co-ph__txt">[FOTO: retrato de Carolina — pendiente]</span></div>
+        <div class="co-ph r-32"><span class="co-ph__txt">[FOTO: boda X — crédito por confirmar]</span></div>
+        <div class="co-ph co-ph--mano r-169"><span class="co-ph__txt">[FIRMA escaneada — pendiente]</span></div>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .sg { padding-block: var(--esp-64) var(--esp-128); display: grid; gap: var(--esp-96); }
+  .sg-cab, .sg-sec { row-gap: var(--esp-24); width: 100%; box-sizing: border-box; }
+  .sg-cab > *, .sg-tit, .sg-ancho, .sg-paleta, .sg-tipo, .sg-esp, .sg-radios, .sg-curvas, .sg-dur, .sg-logos, .sg-phs, .sg-repetir { grid-column: 1 / -1; }
+  .sg-cab .co-h1, .sg-cab .co-lead { grid-column: 1 / span 8; }
+  .sg-logo { width: min(320px, 70%); color: var(--hierro); }
+  .sg-tit { border-top: 1px solid var(--piedra); padding-top: var(--esp-24); }
+  .sg :global(svg) { display: block; width: 100%; height: auto; }
+  code { font-size: 0.9em; }
+
+  .sg-paleta { background: var(--cal); color: var(--hierro); padding: var(--esp-32); border: 1px solid var(--filete); }
+  .sg-swatches { list-style: none; padding: 0; margin: var(--esp-24) 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--esp-24); }
+  .sg-swatches li { display: grid; gap: 4px; }
+  .sg-chip { height: 64px; border: 1px solid var(--filete); }
+  .sg-nombre { font-weight: 500; margin-top: var(--esp-8); }
+
+  .sg-tipo { display: grid; gap: var(--esp-12); max-width: 60rem; }
+  .sg-tipo .co-etiqueta { color: var(--tinta-suave); margin-top: var(--esp-24); }
+  .sg-mas { color: var(--acento-texto); }
+
+  .sg-esp { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--esp-8); }
+  .sg-esp li { display: flex; align-items: center; gap: var(--esp-16); }
+  .sg-barra { height: 12px; background: var(--hierro); flex: none; }
+  .sg-radios { display: flex; flex-wrap: wrap; align-items: end; gap: var(--esp-32); }
+  .sg-caja { width: 160px; height: 96px; border: 1px solid var(--piedra); display: grid; place-items: center; }
+  .sg-input-demo { display: grid; gap: var(--esp-8); }
+  .sg-input-demo input { min-height: 48px; padding: 0 var(--esp-16); border: 1px solid var(--piedra); border-radius: var(--radio-input); background: transparent; color: var(--hierro); font: inherit; }
+
+  .sg-curvas { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--esp-16); }
+  .sg-curvas li { display: grid; grid-template-columns: minmax(0, 14rem) 1fr; align-items: center; gap: var(--esp-16); border-bottom: 1px solid var(--filete); padding-bottom: var(--esp-12); }
+  .sg-pista { overflow: hidden; display: block; }
+  .sg-palabra { display: inline-block; transform: translateY(0); }
+  @media (prefers-reduced-motion: no-preference) {
+    .sg-curvas.is-corre .sg-palabra { animation: sg-sube var(--dur-revelado) var(--curva) both; }
+  }
+  @keyframes sg-sube { from { transform: translateY(105%); } to { transform: translateY(0); } }
+  .sg-dur { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--esp-16); }
+  .sg-dur li { display: grid; gap: 4px; }
+
+  .sg-logos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--esp-24); }
+  .sg-logo-caja { aspect-ratio: 3 / 2; display: grid; place-items: center; padding: var(--esp-32); background: var(--cal); border: 1px solid var(--filete); }
+  .sg-logo-caja > div { width: 100%; }
+  .sg-sobre-selva { background: var(--selva); }
+  .sg-iso > div { width: 40%; }
+  .sg-phs { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--esp-24); align-items: start; }
+  @container co (max-width: 767px) {
+    .sg-curvas li { grid-template-columns: 1fr; }
+    .sg-paleta { padding: var(--esp-16); }
+  }
+</style>
+
+<script>
+  const lista = document.querySelector('.sg-curvas');
+  const correr = () => { lista?.classList.remove('is-corre'); void (lista as HTMLElement)?.offsetWidth; lista?.classList.add('is-corre'); };
+  document.querySelector('[data-repetir]')?.addEventListener('click', correr);
+  correr();
+</script>
