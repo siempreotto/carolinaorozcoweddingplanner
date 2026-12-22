@@ -3,13 +3,13 @@
 export const paginas = {
   es: {
     bodas: {
-      titulo: 'Bodas · Carolina Orozco', desc: 'Bodas reales por la Iglesia planeadas por Carolina Orozco en Colombia, con créditos completos.',
+      titulo: 'Bodas reales en Colombia · Carolina Orozco, wedding planner', desc: 'Bodas católicas reales en Colombia planeadas por Carolina Orozco, wedding planner: la iglesia, la locación, las fotos y los créditos de cada proveedor.',
       etiqueta: 'Bodas reales', h1: 'Cada boda, con <em>su</em> historia.',
       lead: 'Las cuento como me las contaron: en dos o tres frases, con sus fotos y los créditos completos de quienes las hicieron posibles.',
       nota: 'Fotos provisionales: falta confirmar a qué boda corresponde cada una',
     },
     iglesia: {
-      titulo: 'Bodas por la Iglesia · Carolina Orozco', desc: 'Cómo planeo una boda católica en Colombia: iglesia, locación, ensayo del ingreso y protocolo de la ceremonia.',
+      titulo: 'Bodas por la Iglesia católica en Colombia · Carolina Orozco', desc: 'Wedding planner especializada en bodas católicas en Colombia: iglesia, trámites con la parroquia, locación, ensayo del ingreso y protocolo de la ceremonia.',
       etiqueta: 'Bodas por la Iglesia', h1: 'La ceremonia no es <em>un trámite</em> antes de la fiesta.',
       lead: 'Planeo bodas católicas desde hace más de 10 años. Empezamos por la iglesia y la locación, y de ahí todo lo demás.',
       cita: 'Iniciamos con la locación, iglesia, pasando por los proveedores más grandes… hasta proveedores más detallados como tarjetas o un relicario con foto para el ramo de la novia.',
@@ -22,7 +22,7 @@ export const paginas = {
       foto2Alt: 'Los novios sentados durante la ceremonia, con los invitados detrás',
     },
     colombia: {
-      titulo: 'Casarse en Colombia · Carolina Orozco', desc: 'Guía para parejas que viven fuera y quieren casarse por la Iglesia en Colombia.',
+      titulo: 'Boda destino en Colombia · Casarse desde el exterior · Carolina Orozco', desc: 'Bodas destino en Colombia para parejas que viven fuera: cómo casarse por la Iglesia en Medellín, Cartagena, Bogotá o Cali con una wedding planner local.',
       etiqueta: 'Casarse en Colombia', h1: '¿Viven fuera y quieren casarse <em>por la Iglesia</em> en Colombia?',
       lead: 'Paisajes para dar el sí, proveedores con altos estándares y una gente cálida que hace que sus invitados se vayan felices. Y el cambio de moneda hace que su presupuesto rinda más.',
       porqueEt: 'Desde el exterior', porqueH: 'Planear a <em>distancia.</em>',
@@ -39,7 +39,7 @@ export const paginas = {
       otro: 'Living abroad and planning a Church wedding in Colombia?', otroEnlace: 'Read the guide in English',
     },
     sobre: {
-      titulo: 'Sobre Carolina · Carolina Orozco', desc: 'Carolina Orozco, ingeniera administradora y wedding planner certificada, especialista en bodas católicas en Colombia.',
+      titulo: 'Carolina Orozco · Wedding planner de bodas católicas en Colombia', desc: 'Carolina Orozco, ingeniera administradora y wedding planner certificada, especialista en bodas católicas en Colombia.',
       etiqueta: 'Sobre Carolina', h1: 'Ingeniera, y <em>wedding planner.</em>',
       cuerpo: 'De pequeña me invitaron a una celebración llena de detalles, y cada momento que planearon me pareció fascinante. Desde entonces soñé con hacerlo realidad para otras personas.',
       foto: '[FOTO: Carolina con los novios — pendiente]',
@@ -56,7 +56,7 @@ export const paginas = {
       ],
     },
     escribeme: {
-      titulo: 'Escríbeme · Carolina Orozco', desc: 'Escríbanle a Carolina Orozco para agendar una videollamada y planear su boda por la Iglesia en Colombia.',
+      titulo: 'Contacto · Carolina Orozco, wedding planner en Colombia', desc: 'Escríbanle a Carolina Orozco, wedding planner en Colombia, para agendar una videollamada y planear su boda por la Iglesia o su boda destino.',
       etiqueta: 'Escríbeme', h1: 'Cuéntenme de <em>ustedes.</em>',
       cuerpo: 'Díganme cuándo les queda fácil y agendamos una videollamada: me cuentan lo que están soñando y yo les cuento cómo trabajo y cuánto cobro.',
       directo: 'Directo', correo: 'Correo', instagram: 'Instagram',
@@ -64,13 +64,13 @@ export const paginas = {
   },
   en: {
     bodas: {
-      titulo: 'Weddings · Carolina Orozco', desc: 'Real Church weddings planned by Carolina Orozco in Colombia, with full credits.',
+      titulo: 'Real weddings in Colombia · Carolina Orozco, wedding planner', desc: 'Real Catholic weddings in Colombia planned by wedding planner Carolina Orozco: the church, the venue, the photos and full vendor credits.',
       etiqueta: 'Real weddings', h1: 'Every wedding, with <em>its</em> story.',
       lead: 'I tell them the way they were told to me: in two or three sentences, with their photos and full credits for everyone who made them happen.',
       nota: 'Provisional photos: to be matched to each wedding',
     },
     iglesia: {
-      titulo: 'Church weddings · Carolina Orozco', desc: 'How I plan a Catholic wedding in Colombia: church, venue, processional rehearsal and ceremony protocol.',
+      titulo: 'Catholic church weddings in Colombia · Carolina Orozco', desc: 'Wedding planner specialised in Catholic weddings in Colombia: the church, parish paperwork, the venue, processional rehearsal and ceremony protocol.',
       etiqueta: 'Church weddings', h1: 'The ceremony is not <em>a formality</em> before the party.',
       lead: 'I have been planning Catholic weddings for more than 10 years. We start with the church and the venue, and everything else follows.',
       cita: 'We start with the venue and the church, then the biggest suppliers… all the way to the smallest details, like the stationery or a photo locket for the bride’s bouquet.',
@@ -83,7 +83,7 @@ export const paginas = {
       foto2Alt: 'The couple seated during the ceremony, guests behind them',
     },
     colombia: {
-      titulo: 'Marry in Colombia · Carolina Orozco', desc: 'A guide for couples living abroad who want a Church wedding in Colombia.',
+      titulo: 'Destination wedding in Colombia · Carolina Orozco, wedding planner', desc: 'Destination weddings in Colombia for couples living abroad: how to have a Catholic church wedding in Medellín, Cartagena, Bogotá or Cali with a local planner.',
       etiqueta: 'Marry in Colombia', h1: 'Living abroad and planning a <em>Church wedding</em> in Colombia?',
       lead: 'I put the documents and the steps in one bilingual guide, so you know what the parish will ask for before you fly in.',
       porqueEt: 'From abroad', porqueH: 'Planning from <em>a distance.</em>',
@@ -100,7 +100,7 @@ export const paginas = {
       otro: '¿Prefieren leer la guía en español?', otroEnlace: 'Ver la guía en español',
     },
     sobre: {
-      titulo: 'About Carolina · Carolina Orozco', desc: 'Carolina Orozco, business administration engineer and certified wedding planner, specialised in Catholic weddings in Colombia.',
+      titulo: 'Carolina Orozco · Catholic wedding planner in Colombia', desc: 'Carolina Orozco, business administration engineer and certified wedding planner, specialised in Catholic weddings in Colombia.',
       etiqueta: 'About Carolina', h1: 'Engineer, and <em>wedding planner.</em>',
       cuerpo: 'As a little girl I was invited to a celebration full of details, and every moment they had planned fascinated me. I’ve dreamed of doing the same for others ever since.',
       foto: '[PHOTO: Carolina with the couple — pending]',
@@ -117,7 +117,7 @@ export const paginas = {
       ],
     },
     escribeme: {
-      titulo: 'Inquire · Carolina Orozco', desc: 'Write to Carolina Orozco to schedule a video call and plan your Church wedding in Colombia.',
+      titulo: 'Contact · Carolina Orozco, wedding planner in Colombia', desc: 'Write to Carolina Orozco, wedding planner in Colombia, to schedule a video call and plan your church wedding or destination wedding.',
       etiqueta: 'Inquire', h1: 'Tell me about <em>you.</em>',
       cuerpo: 'Tell me when suits you and we’ll schedule a video call: you tell me what you’re dreaming of and I tell you how I work and what I charge.',
       directo: 'Direct', correo: 'Email', instagram: 'Instagram',

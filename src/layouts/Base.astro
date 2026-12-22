@@ -8,6 +8,9 @@ import PieDePagina from '../components/PieDePagina.astro';
 import WhatsAppTexto from '../components/WhatsAppTexto.astro';
 import { t, type Lang } from '../lib/i18n';
 import { alterna as rutaAlterna } from '../lib/rutas';
+import { getImage } from 'astro:assets';
+import { foto } from '../lib/fotos';
+import { negocio, grafo } from '../lib/seo';
 
 interface Props {
   title: string;
@@ -22,8 +25,16 @@ interface Props {
   cromo?: boolean;
   /** Borradores y páginas privadas: fuera de buscadores */
   noindex?: boolean;
+  /** Foto para compartir (ruta en src/assets/fotos) */
+  imagen?: string;
+  /** Nodos schema.org propios de la página; se suman al grafo del negocio */
+  schema?: object[];
+  tipoOg?: 'website' | 'article';
 }
-const { title, description = 'Carolina Orozco, wedding planner de bodas por la Iglesia en Colombia.', lang = 'es', seccion, tema = 'cal', cromo = true, noindex = false } = Astro.props;
+const { title, description = 'Carolina Orozco, wedding planner de bodas por la Iglesia en Colombia.', lang = 'es', seccion, tema = 'cal', cromo = true, noindex = false, imagen = 'boda-1/14.jpg', schema = [], tipoOg = 'website' } = Astro.props;
+const og = await getImage({ src: foto(imagen), width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 78 });
+const ogUrl = new URL(og.src, Astro.site).href;
+const ld = grafo([...negocio(Astro.site!, lang), ...schema]);
 const alterna = Astro.props.alterna ?? (seccion ? rutaAlterna(lang, seccion) : undefined);
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const otro = lang === 'es' ? 'en' : 'es';
@@ -41,6 +52,18 @@ const otro = lang === 'es' ? 'en' : 'es';
     {alterna && <link rel="alternate" hreflang={lang} href={canonical} />}
     {alterna && <link rel="alternate" hreflang={otro} href={new URL(alterna, Astro.site)} />}
     {alterna && <link rel="alternate" hreflang="x-default" href={new URL(lang === 'es' ? canonical : new URL(alterna, Astro.site))} />}
+    <meta property="og:type" content={tipoOg} />
+    <meta property="og:site_name" content="Carolina Orozco" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_CO' : 'en_US'} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="application/rss+xml" title="Carolina Orozco" href={`/${lang}/blog/rss.xml`} />
+    <script type="application/ld+json" set:html={ld} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/LibreCaslonDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/Jost-Variable.woff2" as="font" type="font/woff2" crossorigin />

@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import Historia from '../../../components/Historia.astro';
 import { nav } from '../../../lib/rutas';
+import { migas } from '../../../lib/seo';
 
 export async function getStaticPaths() {
   return (await getCollection('bodas')).map((boda) => ({ params: { id: boda.id }, props: { boda } }));
@@ -11,7 +12,8 @@ const { boda } = Astro.props;
 const lang = 'en';
 const otro = nav[lang === 'es' ? 'en' : 'es'].find((n) => n.id === 'bodas')!.href;
 const nombres = `${boda.data.pareja[0]} + ${boda.data.pareja[1]}`;
+const frase = boda.data.relato?.en.frase.replace(/<[^>]+>/g, '').trim() ?? '';
 ---
-<Base title={`${nombres} · Real wedding · Carolina Orozco`} description={`${nombres}: Real wedding · Carolina Orozco`} lang={lang} seccion="bodas" alterna={`${otro}${boda.id}/`}>
+<Base title={`${nombres}’s wedding · Catholic wedding in Colombia · Carolina Orozco`} description={`${frase ? frase + ' ' : ''}A real Catholic wedding for ${nombres}, planned by Carolina Orozco, wedding planner in Colombia.`} imagen={boda.data.portada} schema={[migas(Astro.site!, [['Weddings', nav[lang].find((n) => n.id === 'bodas')!.href], [nombres, Astro.url.pathname]])]} lang={lang} seccion="bodas" alterna={`${otro}${boda.id}/`}>
   <Historia boda={boda} lang={lang} />
 </Base>

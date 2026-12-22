@@ -26,3 +26,9 @@ Entradas del sistema (`co-mascara`, `co-fade`, titulares por líneas), cortina e
 
 ## Pendiente de Carolina (no se inventó)
 Textos en inglés (incluidos sobre y pie) · foto suya y de la papelería del sobre · firma escaneada · ilustraciones a mano · testimonios reales · video · confirmar qué fotos son de qué boda, lugares, años, iglesias y créditos de proveedores · rangos de inversión · contenido y PDF de la guía «Casarse en Colombia» · crédito de diseño del sitio.
+
+## SEO
+- Dominio canónico: variable `SITE_URL` en Vercel (por defecto `https://carolinaorozcoweddingplanner.vercel.app`). Al conectar el dominio propio, cambiarla y redesplegar.
+- `sitemap-index.xml` con hreflang ES ↔ EN (los pares de rutas están en `astro.config.mjs`), `robots.txt`, `llms.txt` y `llms-full.txt` se generan en el build.
+- Datos estructurados en `src/lib/seo.ts`: negocio (ProfessionalService), Carolina (Person), WebSite, migas, FAQPage y BlogPosting. Solo hechos ya publicados en el sitio.
+- Los posts con `borrador: true` llevan `noindex` y quedan fuera del sitemap, el RSS y llms.txt.

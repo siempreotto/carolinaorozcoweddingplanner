@@ -2,8 +2,9 @@
 import Base from '../../../layouts/Base.astro';
 import Pagina from '../../../components/paginas/Sobre.astro';
 import { paginas } from '../../../content/paginas/textos';
+import { faq } from '../../../lib/seo';
 const x = paginas.en.sobre;
 ---
-<Base title={x.titulo} description={x.desc} lang="en" seccion="sobre">
+<Base title={x.titulo} description={x.desc} lang="en" seccion="sobre" schema={[faq(x.faq.map(([p, r]) => ({ p, r })))]}>
   <Pagina lang="en" />
 </Base>

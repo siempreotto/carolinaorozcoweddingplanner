@@ -2,12 +2,24 @@
 import Base from '../../../layouts/Base.astro';
 import BlogPost from '../../../components/blog/BlogPost.astro';
 import { posts, slug } from '../../../lib/blog';
+import { faq, migas } from '../../../lib/seo';
 export async function getStaticPaths() {
   return (await posts('es')).map((post) => ({ params: { slug: slug(post) }, props: { post } }));
 }
 const { post } = Astro.props;
 const alterna = post.data.traduccion ? '/en/blog/' + post.data.traduccion + '/' : '/en/blog/';
+const d = post.data;
+const schema: object[] = [
+  {
+    '@type': 'BlogPosting', headline: d.titulo, description: d.descripcion, inLanguage: 'es-CO',
+    datePublished: d.fecha.toISOString(), dateModified: (d.actualizado ?? d.fecha).toISOString(),
+    author: { '@id': new URL('/#carolina', Astro.site).href }, publisher: { '@id': new URL('/#negocio', Astro.site).href },
+    mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+  },
+  migas(Astro.site!, [['Blog', '/es/blog/'], [d.titulo, Astro.url.pathname]]),
+  ...(d.faq.length ? [faq(d.faq)] : []),
+];
 ---
-<Base title={`${post.data.titulo} · Carolina Orozco`} description={post.data.descripcion} lang="es" seccion="blog" alterna={alterna} noindex={post.data.borrador}>
+<Base title={`${post.data.titulo} · Carolina Orozco`} description={post.data.descripcion} lang="es" seccion="blog" alterna={alterna} noindex={post.data.borrador} imagen={d.portada} schema={schema} tipoOg="article">
   <BlogPost post={post} lang="es" />
 </Base>
