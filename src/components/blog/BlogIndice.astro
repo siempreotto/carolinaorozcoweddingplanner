@@ -1,0 +1,105 @@
+---
+import Foto from '../Foto.astro';
+import Cabecera from '../paginas/Cabecera.astro';
+import { posts, rutaPost, categorias, fecha, minutos } from '../../lib/blog';
+import type { Lang } from '../../lib/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const es = lang === 'es';
+const lista = await posts(lang);
+const [primero, ...resto] = lista;
+const usadas = [...new Set(lista.map((p) => p.data.categoria))];
+---
+<main id="contenido">
+  <Cabecera etiqueta={es ? 'Blog' : 'Journal'} h1={es ? 'Notas para casarse <em>en Colombia</em>' : 'Notes on getting married <em>in Colombia</em>'}>
+    <p class="co-lead">{es
+      ? 'Lo que aprendí en más de 10 años planeando bodas católicas: requisitos de la Iglesia, destinos, tiempos y detalles. Escrito para parejas que se casan aquí, vivan donde vivan.'
+      : 'What I’ve learned in over 10 years of planning Catholic weddings: Church requirements, destinations, timelines and details. Written for couples marrying here, wherever they live.'}</p>
+  </Cabecera>
+
+  {usadas.length > 1 && (
+    <nav class="bl-filtros co-grid" aria-label={es ? 'Filtrar por tema' : 'Filter by topic'} data-bl-filtros hidden>
+      <div class="bl-filtros__in">
+        <button type="button" class="bl-chip" aria-pressed="true" data-cat="">{es ? 'Todo' : 'All'}</button>
+        {usadas.map((c) => <button type="button" class="bl-chip" aria-pressed="false" data-cat={c}>{categorias[c][lang]}</button>)}
+      </div>
+    </nav>
+  )}
+
+  {primero && (
+    <article class="bl-dest co-grid" data-cat={primero.data.categoria}>
+      <a class="bl-dest__foto" href={rutaPost(primero)} tabindex="-1" aria-hidden="true">
+        <Foto src={primero.data.portada} alt="" sizes="(min-width: 1024px) 58vw, 100vw" prioridad />
+      </a>
+      <div class="bl-dest__txt">
+        <p class="co-etiqueta">{categorias[primero.data.categoria][lang]}{primero.data.borrador && <span class="bl-borrador"> · {es ? 'Borrador' : 'Draft'}</span>}</p>
+        <h2 class="co-h2"><a href={rutaPost(primero)}>{primero.data.titulo}</a></h2>
+        <p class="co-cuerpo">{primero.data.descripcion}</p>
+        <p class="co-nota"><time datetime={primero.data.fecha.toISOString()}>{fecha(primero.data.fecha, lang)}</time> · {minutos(primero.body)} min</p>
+      </div>
+    </article>
+  )}
+
+  {resto.length > 0 && (
+    <ul class="bl-lista co-grid" role="list">
+      {resto.map((p) => (
+        <li data-cat={p.data.categoria}>
+          <article class="bl-tarjeta">
+            <a href={rutaPost(p)} tabindex="-1" aria-hidden="true"><Foto src={p.data.portada} alt="" sizes="(min-width: 1024px) 40vw, 100vw" /></a>
+            <p class="co-etiqueta">{categorias[p.data.categoria][lang]}{p.data.borrador && <span class="bl-borrador"> · {es ? 'Borrador' : 'Draft'}</span>}</p>
+            <h2 class="co-h3"><a href={rutaPost(p)}>{p.data.titulo}</a></h2>
+            <p class="co-cuerpo">{p.data.descripcion}</p>
+            <p class="co-nota"><time datetime={p.data.fecha.toISOString()}>{fecha(p.data.fecha, lang)}</time> · {minutos(p.body)} min</p>
+          </article>
+        </li>
+      ))}
+    </ul>
+  )}
+</main>
+
+<style>
+  .bl-filtros { padding-bottom: var(--esp-48); }
+  .bl-filtros__in { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--esp-8); }
+  .bl-chip {
+    min-height: 44px; padding: 0 var(--esp-16); border: 1px solid var(--filete); background: transparent; color: var(--hierro);
+    font: inherit; font-size: 0.8125rem; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
+    transition: background-color var(--dur-hover) var(--ease-out-soft), color var(--dur-hover) var(--ease-out-soft);
+  }
+  .bl-chip[aria-pressed='true'] { background: var(--hierro); color: var(--cal); border-color: var(--hierro); }
+  .bl-chip:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+  .bl-dest { padding-bottom: var(--esp-128); row-gap: var(--esp-32); align-items: end; }
+  .bl-dest__foto { grid-column: 1 / 8; display: block; }
+  .bl-dest__txt { grid-column: 8 / 13; display: grid; gap: var(--esp-16); justify-items: start; }
+  .bl-dest__txt .co-h2, .bl-tarjeta .co-h3 { margin: 0; text-wrap: balance; }
+  .bl-dest a, .bl-tarjeta a { color: inherit; text-decoration: none; }
+  .bl-dest h2 a:hover, .bl-tarjeta h2 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+  .bl-lista { list-style: none; margin: 0; padding-top: 0; padding-bottom: var(--esp-160); row-gap: var(--esp-96); }
+  .bl-lista > li { grid-column: span 6; }
+  .bl-tarjeta { display: grid; gap: var(--esp-12, 12px); justify-items: start; }
+  .bl-tarjeta > a { display: block; width: 100%; margin-bottom: var(--esp-8); }
+  .bl-tarjeta :global(.co-foto img) { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; height: auto; }
+  .bl-borrador { color: var(--acento-texto); }
+  [data-cat][hidden] { display: none !important; }
+  @media (max-width: 1023px) {
+    .bl-dest__foto, .bl-dest__txt, .bl-lista > li { grid-column: 1 / -1; }
+    .bl-dest { padding-bottom: var(--esp-96); }
+    .bl-lista { row-gap: var(--esp-64); padding-bottom: var(--esp-96); }
+  }
+</style>
+
+<script>
+  function filtros() {
+    const nav = document.querySelector<HTMLElement>('[data-bl-filtros]');
+    if (!nav) return;
+    nav.hidden = false;
+    const chips = [...nav.querySelectorAll<HTMLButtonElement>('.bl-chip')];
+    chips.forEach((b) => b.addEventListener('click', () => {
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c === b)));
+      document.querySelectorAll<HTMLElement>('main [data-cat]:not(button)').forEach((el) => {
+        el.hidden = !!b.dataset.cat && el.dataset.cat !== b.dataset.cat;
+      });
+    }));
+  }
+  document.addEventListener('astro:page-load', filtros);
+</script>

@@ -6,6 +6,7 @@ export const nav = {
     { id: 'iglesia', href: '/es/bodas-por-la-iglesia/', label: 'Bodas por la Iglesia', menu: 'Bodas por la <em>Iglesia</em>' },
     { id: 'colombia', href: '/es/casarse-en-colombia/', label: 'Casarse en Colombia' },
     { id: 'sobre', href: '/es/sobre-carolina/', label: 'Sobre Carolina' },
+    { id: 'blog', href: '/es/blog/', label: 'Blog' },
     { id: 'escribeme', href: '/es/escribeme/', label: 'Escríbeme', cta: true },
   ],
   en: [
@@ -13,6 +14,7 @@ export const nav = {
     { id: 'iglesia', href: '/en/church-weddings/', label: 'Church weddings', menu: '<em>Church</em> weddings' },
     { id: 'colombia', href: '/en/marry-in-colombia/', label: 'Marry in Colombia' },
     { id: 'sobre', href: '/en/about-carolina/', label: 'About Carolina' },
+    { id: 'blog', href: '/en/blog/', label: 'Journal' },
     { id: 'escribeme', href: '/en/inquire/', label: 'Inquire', cta: true },
   ],
 } satisfies Record<Lang, { id: string; href: string; label: string; menu?: string; cta?: boolean }[]>;

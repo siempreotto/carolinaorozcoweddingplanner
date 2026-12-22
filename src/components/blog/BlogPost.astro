@@ -1,0 +1,134 @@
+---
+import { render, getEntry } from 'astro:content';
+import Foto from '../Foto.astro';
+import { posts, rutaPost, categorias, fecha, minutos, type Post } from '../../lib/blog';
+import { nav, contacto } from '../../lib/rutas';
+import type { Lang } from '../../lib/i18n';
+
+interface Props { post: Post; lang: Lang }
+const { post, lang } = Astro.props;
+const es = lang === 'es';
+const d = post.data;
+const { Content, headings } = await render(post);
+const indice = headings.filter((h) => h.depth === 2);
+const ruta = (id: string) => nav[lang].find((n) => n.id === id)!.href;
+const boda = d.boda ? await getEntry(d.boda) : undefined;
+const otros = (await posts(lang)).filter((p) => p.id !== post.id).slice(0, 2);
+---
+<main id="contenido">
+  <article class="bp">
+    <header class="bp-cab co-grid">
+      <nav class="bp-migas co-etiqueta" aria-label={es ? 'Ruta' : 'Breadcrumb'}>
+        <a href={ruta('blog')}>{es ? 'Blog' : 'Journal'}</a> <span aria-hidden="true">/</span> <span>{categorias[d.categoria][lang]}</span>
+      </nav>
+      <h1 class="co-h1" data-lineas>{d.titulo}</h1>
+      <p class="co-lead co-fade">{d.descripcion}</p>
+      <p class="co-nota bp-meta co-fade">
+        {es ? 'Por' : 'By'} Carolina Orozco · <time datetime={d.fecha.toISOString()}>{fecha(d.fecha, lang)}</time>
+        {d.actualizado && <> · {es ? 'Actualizado' : 'Updated'} <time datetime={d.actualizado.toISOString()}>{fecha(d.actualizado, lang)}</time></>}
+        · {minutos(post.body)} {es ? 'min de lectura' : 'min read'}
+      </p>
+      {d.borrador && <p class="bp-aviso co-nota">{es ? 'Borrador pendiente de revisión de Carolina. Los datos marcados [por confirmar] aún no están verificados.' : 'Draft pending Carolina’s review. Items marked [to be confirmed] are not yet verified.'}</p>}
+    </header>
+
+    <div class="bp-portada co-grid">
+      <Foto src={d.portada} alt={d.portadaAlt} sizes="(min-width: 1024px) 80vw, 100vw" prioridad />
+    </div>
+
+    <div class="bp-cuerpo co-grid">
+      {indice.length > 2 && (
+        <nav class="bp-indice" aria-labelledby="bp-in">
+          <p class="co-etiqueta" id="bp-in">{es ? 'En este artículo' : 'In this article'}</p>
+          <ol>{indice.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+        </nav>
+      )}
+      <div class="bp-prosa"><Content /></div>
+    </div>
+
+    {d.faq.length > 0 && (
+      <section class="bp-faq co-grid" aria-labelledby="bp-fq">
+        <h2 class="co-h2" id="bp-fq">{es ? 'Preguntas frecuentes' : 'Frequently asked questions'}</h2>
+        <div class="bp-faq__lista">
+          {d.faq.map((f) => <details><summary>{f.p}</summary><p class="co-cuerpo">{f.r}</p></details>)}
+        </div>
+      </section>
+    )}
+
+    <aside class="bp-cta co-sobre-selva" aria-labelledby="bp-ct">
+      <div class="co-grid">
+        <p class="co-etiqueta">{es ? '¿Se casan en Colombia?' : 'Getting married in Colombia?'}</p>
+        <h2 class="co-h2" id="bp-ct">{es ? <>Cuéntenme de su boda y <em>empecemos por la iglesia.</em></> : <>Tell me about your wedding and <em>let’s start with the church.</em></>}</h2>
+        <p class="bp-cta__acc">
+          <a class="co-boton" href={ruta('escribeme')}>{es ? 'Escríbeme' : 'Inquire'}</a>
+          <a class="co-enlace" href={contacto.whatsapp[lang]}>WhatsApp</a>
+        </p>
+      </div>
+    </aside>
+
+    {(boda || otros.length > 0) && (
+      <section class="bp-mas co-grid" aria-labelledby="bp-ms">
+        <h2 class="co-etiqueta co-etiqueta--filete" id="bp-ms">{es ? 'Para seguir leyendo' : 'Keep reading'}</h2>
+        <ul role="list">
+          {boda && <li><a href={`${ruta('bodas')}${boda.id}/`}><span class="co-etiqueta">{es ? 'Boda real' : 'Real wedding'}</span><span class="co-h3">{boda.data.pareja[0]} <i>+</i> {boda.data.pareja[1]}</span></a></li>}
+          {otros.map((p) => <li><a href={rutaPost(p)}><span class="co-etiqueta">{categorias[p.data.categoria][lang]}</span><span class="co-h3">{p.data.titulo}</span></a></li>)}
+        </ul>
+      </section>
+    )}
+  </article>
+</main>
+
+<style>
+  .bp-cab { padding-block: var(--esp-128) var(--esp-64); row-gap: var(--esp-24); }
+  .bp-cab > * { grid-column: 2 / 11; margin: 0; }
+  .bp-migas { color: var(--tinta-suave); display: flex; gap: var(--esp-8); flex-wrap: wrap; }
+  .bp-migas a { color: inherit; min-height: 44px; display: inline-flex; align-items: center; }
+  .bp-migas span { display: inline-flex; align-items: center; }
+  .bp-meta { color: var(--tinta-suave); }
+  .bp-aviso { padding: var(--esp-12, 12px) var(--esp-16); border-left: 2px solid var(--cera); background: var(--cal-hondo); max-width: 40em; }
+  .bp-portada { padding-bottom: var(--esp-96); }
+  .bp-portada > :global(*) { grid-column: 1 / -1; }
+  .bp-cuerpo { padding-bottom: var(--esp-96); align-items: start; row-gap: var(--esp-48); }
+  .bp-indice { grid-column: 1 / 4; position: sticky; top: var(--esp-96); display: grid; gap: var(--esp-16); }
+  .bp-indice ol { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--esp-8); counter-reset: i; }
+  .bp-indice li { counter-increment: i; display: grid; grid-template-columns: 2ch 1fr; gap: var(--esp-8); font-size: 0.9375rem; line-height: 1.4; }
+  .bp-indice li::before { content: counter(i); color: var(--acento-texto); font-variant-numeric: tabular-nums; }
+  .bp-indice a { color: var(--tinta-suave); text-decoration: none; }
+  .bp-indice a:hover { color: var(--hierro); text-decoration: underline; }
+  .bp-prosa { grid-column: 5 / 12; font-size: 1.125rem; line-height: 1.7; }
+  .bp-prosa > :global(*) { max-width: 36em; margin: 0 0 1.1em; text-wrap: pretty; }
+  .bp-prosa :global(h2) { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); line-height: 1.1; margin: 2em 0 0.6em; scroll-margin-top: var(--esp-96); text-wrap: balance; }
+  .bp-prosa :global(h3) { font-family: var(--font-display); font-weight: 400; font-size: 1.5rem; line-height: 1.2; margin: 1.6em 0 0.4em; }
+  .bp-prosa :global(h2:first-child) { margin-top: 0; }
+  .bp-prosa :global(ul), .bp-prosa :global(ol) { padding-left: 1.2em; }
+  .bp-prosa :global(li) { margin-bottom: 0.4em; }
+  .bp-prosa :global(li::marker) { color: var(--acento-texto); }
+  .bp-prosa :global(a) { color: inherit; text-decoration-color: var(--cera); text-underline-offset: 0.18em; }
+  .bp-prosa :global(strong) { font-weight: 500; }
+  .bp-prosa :global(blockquote) { margin-left: 0; padding-left: var(--esp-24); border-left: 1px solid var(--cera); font-family: var(--font-italica); font-style: italic; font-size: 1.375rem; line-height: 1.4; }
+  .bp-faq { padding-bottom: var(--esp-128); row-gap: var(--esp-32); }
+  .bp-faq .co-h2 { grid-column: 2 / 6; margin: 0; }
+  .bp-faq__lista { grid-column: 6 / 12; border-top: 1px solid var(--filete); }
+  .bp-faq details { border-bottom: 1px solid var(--filete); }
+  .bp-faq summary { min-height: 44px; padding: var(--esp-24) 0; cursor: pointer; font-family: var(--font-display); font-size: 1.375rem; line-height: 1.25; list-style: none; display: flex; justify-content: space-between; gap: var(--esp-16); }
+  .bp-faq summary::-webkit-details-marker { display: none; }
+  .bp-faq summary::after { content: '+'; color: var(--acento-texto); transition: transform var(--dur-ui) var(--ease-out-soft); }
+  .bp-faq details[open] summary::after { transform: rotate(45deg); }
+  .bp-faq summary:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+  .bp-faq details p { padding-bottom: var(--esp-24); }
+  .bp-cta { padding-block: var(--esp-128); }
+  .bp-cta .co-grid { row-gap: var(--esp-24); }
+  .bp-cta .co-grid > * { grid-column: 2 / 11; margin: 0; }
+  .bp-cta__acc { display: flex; flex-wrap: wrap; gap: var(--esp-24); align-items: center; }
+  .bp-mas { padding-block: var(--esp-96) var(--esp-128); row-gap: var(--esp-32); }
+  .bp-mas > * { grid-column: 2 / 12; margin: 0; }
+  .bp-mas ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--esp-32); }
+  .bp-mas a { display: grid; gap: var(--esp-8); padding-top: var(--esp-24); border-top: 1px solid var(--filete); color: inherit; text-decoration: none; }
+  .bp-mas a:hover .co-h3 { text-decoration: underline; text-decoration-thickness: 1px; }
+  .bp-mas i { font-family: var(--font-italica); color: var(--acento-texto); }
+  @media (max-width: 1023px) {
+    .bp-cab > *, .bp-prosa, .bp-indice, .bp-faq .co-h2, .bp-faq__lista, .bp-cta .co-grid > *, .bp-mas > * { grid-column: 1 / -1; }
+    .bp-indice { position: static; padding: var(--esp-24); background: var(--cal-hondo); }
+    .bp-cab { padding-top: var(--esp-96); }
+    .bp-prosa { font-size: 1.0625rem; }
+  }
+</style>

@@ -43,4 +43,24 @@ const testimonios = defineCollection({
   }),
 });
 
-export const collections = { bodas, testimonios };
+// Blog ES/EN (src/content/blog/es|en/*.mdx). `traduccion` = slug del mismo post en el otro idioma (hreflang).
+// `borrador: true`: se ve en el sitio con aviso, pero con noindex y fuera del sitemap/RSS hasta que Carolina lo apruebe.
+export const categoriasBlog = ['iglesia', 'casarse-en-colombia', 'destinos', 'planeacion'] as const;
+const blog = defineCollection({
+  loader: glob({ pattern: '**/*.mdx', base: './src/content/blog' }),
+  schema: z.object({
+    titulo: z.string(),
+    descripcion: z.string().max(170),
+    fecha: z.coerce.date(),
+    actualizado: z.coerce.date().optional(),
+    portada: z.string(),
+    portadaAlt: z.string(),
+    categoria: z.enum(categoriasBlog),
+    boda: reference('bodas').optional(),
+    traduccion: z.string().optional(),
+    faq: z.array(z.object({ p: z.string(), r: z.string() })).default([]),
+    borrador: z.boolean().default(false),
+  }),
+});
+
+export const collections = { bodas, testimonios, blog };

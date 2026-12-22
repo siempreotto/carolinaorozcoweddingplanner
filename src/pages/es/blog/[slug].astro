@@ -1,0 +1,13 @@
+---
+import Base from '../../../layouts/Base.astro';
+import BlogPost from '../../../components/blog/BlogPost.astro';
+import { posts, slug } from '../../../lib/blog';
+export async function getStaticPaths() {
+  return (await posts('es')).map((post) => ({ params: { slug: slug(post) }, props: { post } }));
+}
+const { post } = Astro.props;
+const alterna = post.data.traduccion ? '/en/blog/' + post.data.traduccion + '/' : '/en/blog/';
+---
+<Base title={`${post.data.titulo} · Carolina Orozco`} description={post.data.descripcion} lang="es" seccion="blog" alterna={alterna} noindex={post.data.borrador}>
+  <BlogPost post={post} lang="es" />
+</Base>

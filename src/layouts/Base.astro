@@ -20,8 +20,10 @@ interface Props {
   tema?: 'cal' | 'noche';
   /** Encabezado, pie y WhatsApp. El styleguide va sin ellos. */
   cromo?: boolean;
+  /** Borradores y páginas privadas: fuera de buscadores */
+  noindex?: boolean;
 }
-const { title, description = 'Carolina Orozco, wedding planner de bodas por la Iglesia en Colombia.', lang = 'es', seccion, tema = 'cal', cromo = true } = Astro.props;
+const { title, description = 'Carolina Orozco, wedding planner de bodas por la Iglesia en Colombia.', lang = 'es', seccion, tema = 'cal', cromo = true, noindex = false } = Astro.props;
 const alterna = Astro.props.alterna ?? (seccion ? rutaAlterna(lang, seccion) : undefined);
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const otro = lang === 'es' ? 'en' : 'es';
@@ -35,6 +37,7 @@ const otro = lang === 'es' ? 'en' : 'es';
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
     {alterna && <link rel="alternate" hreflang={lang} href={canonical} />}
     {alterna && <link rel="alternate" hreflang={otro} href={new URL(alterna, Astro.site)} />}
     {alterna && <link rel="alternate" hreflang="x-default" href={new URL(lang === 'es' ? canonical : new URL(alterna, Astro.site))} />}
