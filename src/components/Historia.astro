@@ -3,6 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import { getCollection } from 'astro:content';
 import Foto from './Foto.astro';
 import Marcador from './Marcador.astro';
+import Testimonios from './Testimonios.astro';
 import { nav } from '../lib/rutas';
 import type { Lang } from '../lib/i18n';
 
@@ -76,6 +77,7 @@ const base = nav[lang].find((n) => n.id === 'bodas')!.href;
     <div class="co-historia__mano"><Marcador texto={tx.mano} r="11" mano /></div>
   </footer>
 </article>
+<Testimonios lang={lang} boda={boda.id} titulo={lang === 'es' ? 'Lo que dijeron <em>ese día</em>' : 'What they said <em>that day</em>'} />
 <nav class="historia__sig co-grid" aria-label={tx.siguiente}>
   <a class="historia__sig-enlace" href={`${base}${sig.id}/`}>
     <span class="co-etiqueta">{tx.siguiente}</span>

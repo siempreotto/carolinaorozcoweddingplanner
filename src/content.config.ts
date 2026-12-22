@@ -1,4 +1,4 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection, reference, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
 // Cada boda: lo que no esté confirmado por Carolina se escribe "[por confirmar]", nunca se inventa.
@@ -27,4 +27,20 @@ const bodas = defineCollection({
   }),
 });
 
-export const collections = { bodas };
+// Testimonios en video vertical (9:16) de invitados y familia, cada uno enlazado a su boda.
+// El video vive en Vercel Blob (Carolina lo sube desde /admin). Sin video: espacio marcado.
+const testimonios = defineCollection({
+  loader: glob({ pattern: '**/*.json', base: './src/content/testimonios' }),
+  schema: z.object({
+    boda: reference('bodas'),
+    video: z.string().url().optional(),
+    poster: z.string().url().optional(),
+    subtitulos: z.string().url().optional(),
+    quien: z.object({ es: z.string(), en: z.string() }),
+    cita: z.object({ es: z.string(), en: z.string() }),
+    orden: z.number().default(99),
+    publicado: z.boolean().default(true),
+  }),
+});
+
+export const collections = { bodas, testimonios };

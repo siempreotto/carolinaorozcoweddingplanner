@@ -4,6 +4,7 @@ import Marcador from './Marcador.astro';
 import IndiceBodas from './IndiceBodas.astro';
 import Formulario from './Formulario.astro';
 import SobreScroll from './SobreScroll.astro';
+import Testimonios from './Testimonios.astro';
 import { inicio } from '../content/inicio/textos';
 import { nav, contacto } from '../lib/rutas';
 import type { Lang } from '../lib/i18n';
@@ -44,11 +45,7 @@ const rutaOtro = (id: string) => nav[otro].find((n) => n.id === id)!.href;
 
   <IndiceBodas lang={lang} titulo={x.indice.titulo} nota={x.indice.nota} todas={x.indice.todas} />
 
-  <figure class="co-testimonio co-grid" aria-label={x.testimonio.etiqueta}>
-    <p class="co-etiqueta">{x.testimonio.etiqueta}</p>
-    <blockquote><p><span class="is-pendiente">{x.testimonio.cita}</span></p></blockquote>
-    <figcaption><strong>{x.testimonio.quien}</strong><span class="co-nota">{x.testimonio.donde}</span><a class="co-enlace" href={contacto.instagram}>{x.testimonio.video}</a></figcaption>
-  </figure>
+  <Testimonios lang={lang} />
 
   <section class="co-iglesia co-sobre-selva" aria-labelledby="ig-t">
     <div class="co-iglesia__in co-grid">
