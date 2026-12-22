@@ -24,10 +24,9 @@ export async function iniciarSuave() {
     // El menú y el sobre bloquean el scroll
     const mo = new MutationObserver(() => {
       const c = document.documentElement.classList;
-      c.contains('menu-abierto') || document.body.classList.contains('envelope-active') ? lenis!.stop() : lenis!.start();
+      c.contains('menu-abierto') ? lenis!.stop() : lenis!.start();
     });
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-    mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
   }
   await parallax();
 }

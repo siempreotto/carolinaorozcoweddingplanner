@@ -1,0 +1,148 @@
+---
+/**
+ * SobreScroll: primera sección del inicio. Al hacer scroll la invitación se abre,
+ * la cámara se acerca a la tarjeta y la tarjeta se vuelve el papel del sitio.
+ * Sin JS o con movimiento reducido: sobre abierto, estático, y el home sigue debajo.
+ */
+import anillosRaw from '../assets/marca/anillos-tinta.svg?raw';
+import logoRaw from '../assets/marca/logotipo-tinta.svg?raw';
+import codigos from '../content/invitaciones/codigos.json';
+import { inicio } from '../content/inicio/textos';
+import { t, type Lang } from '../lib/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t[lang];
+const anillos = anillosRaw
+  .replace(/<title>.*?<\/title>/, '')
+  .replace(/role="img" aria-label="[^"]*"/, 'aria-hidden="true" focusable="false"')
+  .replaceAll('class="ring" fill="#23211E"', 'class="ring" pathLength="1"');
+const logo = logoRaw.replace(/<title>.*?<\/title>/, '').replace(/role="img"[^>]*?(?=>)/, 'aria-hidden="true" focusable="false"');
+const mapa = Object.fromEntries(Object.entries(codigos).filter(([k]) => !k.startsWith('_')));
+const titular = inicio[lang].titulo;
+const pista = lang === 'es' ? 'Desliza para abrir' : 'Scroll to open';
+---
+<section class="ss" aria-label={s.umbralDefecto} data-ss data-codigos={JSON.stringify(mapa)} data-para={s.umbralPara}>
+  <div class="ss__pin">
+    <div class="ss__cab">
+      <p class="co-etiqueta ss__eyebrow">{s.umbralDefecto}</p>
+      <p class="ss__nombre co-em" data-ss-nombre>{s.umbralUstedes}</p>
+    </div>
+
+    <div class="ss__camara" data-ss-camara>
+      <div class="env" aria-hidden="true">
+        <!-- REEMPLAZAR: foto real de papelería (fondo del sobre) -->
+        <div class="env-back"></div>
+        <!-- REEMPLAZAR: foto real de papelería (tarjeta) -->
+        <div class="env-letter" data-ss-carta>
+          <div class="env-letter__in" data-ss-carta-in>
+            <span class="env-logo" set:html={logo} />
+            <span class="env-filete"></span>
+            <p class="env-titular" set:html={titular} />
+          </div>
+        </div>
+        <!-- REEMPLAZAR: foto real de papelería (bolsillo) -->
+        <div class="env-front">
+          <svg class="env-lineas" viewBox="0 0 300 200" preserveAspectRatio="none">
+            <path d="M0 0 L150 110 L300 0 M0 200 L150 122 L300 200" vector-effect="non-scaling-stroke" />
+          </svg>
+        </div>
+        <div class="env-flap" data-ss-solapa>
+          <div class="flap-outer">
+            <svg class="env-lineas" viewBox="0 0 300 110" preserveAspectRatio="none">
+              <path d="M0 0 L150 110 L300 0" vector-effect="non-scaling-stroke" />
+            </svg>
+          </div>
+          <div class="flap-lining">
+            <svg class="env-lineas" viewBox="0 0 300 110" preserveAspectRatio="none">
+              <path d="M0 110 L150 0 L300 110" vector-effect="non-scaling-stroke" />
+            </svg>
+          </div>
+        </div>
+        <div class="env-seal" data-ss-sello><span set:html={anillos} /></div>
+      </div>
+    </div>
+
+    <p class="ss__pista co-etiqueta" aria-hidden="true"><span>{pista}</span><span class="ss__linea"></span></p>
+  </div>
+</section>
+<script is:inline>
+  /* Antes de pintar: escena viva solo con movimiento permitido (evita saltos de layout) */
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.currentScript.previousElementSibling.classList.add('is-viva');
+</script>
+
+<style is:global>
+  /* ---------- Escena ---------- */
+  .ss { position: relative; background: var(--cal); color: var(--hierro); }
+  .ss__pin {
+    position: relative; min-height: 100svh; display: grid; place-items: center; align-content: center;
+    gap: clamp(var(--esp-16), 3svh, var(--esp-32)); padding: var(--esp-96) var(--co-margen, 24px) var(--esp-48);
+    overflow: hidden;
+  }
+  /* Con JS y movimiento permitido: escena larga con el interior fijo (sticky es más estable que pin en móvil) */
+  html.js .ss.is-viva { height: 260svh; }
+  html.js .ss.is-viva .ss__pin { position: sticky; top: 0; height: 100svh; min-height: 0; }
+
+  .ss__cab { display: grid; justify-items: center; gap: var(--esp-8); text-align: center; }
+  .ss__eyebrow { margin: 0; color: var(--tinta-suave); }
+  .ss__nombre { margin: 0; font-size: clamp(1.5rem, 5vw, 2.25rem); line-height: 1.15; max-width: 22ch; text-wrap: balance; }
+  .ss__nombre .th-y { color: var(--acento-texto); font-style: normal; }
+
+  .ss__camara { width: min(100%, 520px, calc(46svh * 1.5)); will-change: transform; }
+
+  .ss__pista {
+    margin: 0; display: grid; justify-items: center; gap: var(--esp-12); color: var(--tinta-suave);
+  }
+  .ss__linea { display: block; width: 1px; height: 40px; background: var(--piedra); transform-origin: top; }
+  @media (prefers-reduced-motion: no-preference) {
+    html.js .ss.is-viva .ss__linea { animation: ss-pista 2.4s var(--ease-in-out-quiet) infinite; }
+  }
+  @keyframes ss-pista { 0% { transform: scaleY(0); } 45% { transform: scaleY(1); transform-origin: top; } 55% { transform: scaleY(1); transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+
+  /* ---------- Sobre en capas: papel plano, filetes de 1px, sin sombras, radio 0 ---------- */
+  .env {
+    --papel: var(--cal-hondo); --linea: var(--piedra);
+    position: relative; width: 100%; aspect-ratio: 3 / 2; perspective: 1200px;
+  }
+  .env > div { position: absolute; }
+  .env-back { inset: 0; background: var(--papel); border: 1px solid var(--linea); z-index: 0; }
+  .env-letter { inset: 6% 7% 8%; z-index: 1; background: var(--cal); border: 1px solid var(--filete); }
+  .env-letter__in { display: grid; align-content: start; justify-items: center; gap: var(--esp-8); padding: 8% 8% 0; text-align: center; }
+  .env-logo { display: block; width: 58%; color: var(--hierro); }
+  .env-logo svg { display: block; width: 100%; height: auto; }
+  .env-filete { width: 32px; height: 1px; background: var(--cera); }
+  .env-titular {
+    margin: 0; font-family: var(--font-display); font-size: clamp(0.8125rem, 2.4vw, 1.0625rem);
+    line-height: 1.25; color: var(--tinta-suave); max-width: 20ch; text-wrap: balance;
+  }
+  .env-front {
+    inset: 0; z-index: 2; background: var(--papel); border: 1px solid var(--linea);
+    clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+  }
+  .env-lineas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .env-lineas path { fill: none; stroke: var(--linea); stroke-width: 1; }
+  .env-flap { left: 0; right: 0; top: 0; height: 55%; z-index: 3; transform-origin: top; transform-style: preserve-3d; }
+  .flap-outer, .flap-lining { position: absolute; inset: 0; backface-visibility: hidden; }
+  .flap-outer { background: var(--papel); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+  .flap-lining { background: var(--papel); transform: rotateX(180deg); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  .env-seal {
+    left: 50%; top: 55%; z-index: 4; width: clamp(52px, 14vw, 72px); aspect-ratio: 1;
+    translate: -50% -50%; border-radius: 50%; background: var(--selva); display: grid; place-items: center;
+  }
+  .env-seal > span { display: block; width: 52%; }
+  .env-seal svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .env-seal .ring { fill: var(--cera-sobre-selva); }
+
+  /* Estático (sin JS o movimiento reducido): sobre abierto, tarjeta asomando */
+  .ss:not(.is-viva) .env-flap { transform: rotateX(180deg); z-index: 0; }
+  .ss:not(.is-viva) .env-seal { opacity: 0; }
+  .ss:not(.is-viva) .env-letter { transform: translateY(-38%); }
+  .ss:not(.is-viva) .ss__pista { display: none; }
+  .ss:not(.is-viva) .env { margin-top: 38%; }
+  .ss:not(.is-viva) .ss__pin { min-height: 0; padding-block: var(--esp-128) var(--esp-64); }
+</style>
+
+<script>
+  import { iniciarSobreScroll } from '../lib/sobre-scroll';
+  document.addEventListener('astro:page-load', iniciarSobreScroll);
+</script>

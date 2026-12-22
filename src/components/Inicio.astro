@@ -3,6 +3,7 @@ import Foto from './Foto.astro';
 import Marcador from './Marcador.astro';
 import IndiceBodas from './IndiceBodas.astro';
 import Formulario from './Formulario.astro';
+import SobreScroll from './SobreScroll.astro';
 import { inicio } from '../content/inicio/textos';
 import { nav, contacto } from '../lib/rutas';
 import type { Lang } from '../lib/i18n';
@@ -15,6 +16,7 @@ const otro = lang === 'es' ? 'en' : 'es';
 const rutaOtro = (id: string) => nav[otro].find((n) => n.id === id)!.href;
 ---
 <main id="contenido">
+  <SobreScroll lang={lang} />
   <section class="co-hero-t co-grid" aria-labelledby="hero-t">
     <p class="co-etiqueta co-hero-t__kicker co-fade">{x.kicker}</p>
     <h1 class="co-hero-t__titulo" data-lineas id="hero-t" set:html={x.titulo} />
