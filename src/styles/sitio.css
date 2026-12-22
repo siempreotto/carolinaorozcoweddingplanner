@@ -105,3 +105,6 @@ a, button, summary, label, input, select, textarea { touch-action: manipulation;
 .co-sobre-selva ::selection { background: var(--cera-sobre-selva); color: var(--selva); }
 input, textarea { caret-color: var(--acento-texto); }
 html { scrollbar-color: var(--piedra) var(--cal); accent-color: var(--selva); }
+
+/* Objetivos táctiles de 44 px en enlaces sueltos (contacto, índice del blog) */
+dd > a.co-link, .co-nota > a.co-link { display: inline-flex; align-items: center; min-height: 44px; }

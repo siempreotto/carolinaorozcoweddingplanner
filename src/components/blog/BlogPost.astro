@@ -89,10 +89,10 @@ const otros = (await posts(lang)).filter((p) => p.id !== post.id).slice(0, 2);
   .bp-portada > :global(*) { grid-column: 1 / -1; }
   .bp-cuerpo { padding-bottom: var(--esp-96); align-items: start; row-gap: var(--esp-48); }
   .bp-indice { grid-column: 1 / 4; position: sticky; top: var(--esp-96); display: grid; gap: var(--esp-16); }
-  .bp-indice ol { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--esp-8); counter-reset: i; }
-  .bp-indice li { counter-increment: i; display: grid; grid-template-columns: 2ch 1fr; gap: var(--esp-8); font-size: 0.9375rem; line-height: 1.4; }
+  .bp-indice ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 0; counter-reset: i; }
+  .bp-indice li { counter-increment: i; display: grid; grid-template-columns: 2ch 1fr; align-items: center; gap: var(--esp-8); font-size: 0.9375rem; line-height: 1.4; }
   .bp-indice li::before { content: counter(i); color: var(--acento-texto); font-variant-numeric: tabular-nums; }
-  .bp-indice a { color: var(--tinta-suave); text-decoration: none; }
+  .bp-indice a { color: var(--tinta-suave); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
   .bp-indice a:hover { color: var(--hierro); text-decoration: underline; }
   .bp-prosa { grid-column: 5 / 12; font-size: 1.125rem; line-height: 1.7; }
   .bp-prosa > :global(*) { max-width: 36em; margin: 0 0 1.1em; text-wrap: pretty; }
