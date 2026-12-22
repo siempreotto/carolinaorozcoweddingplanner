@@ -1,4 +1,4 @@
-/** Encabezado que se oculta al bajar, menú móvil, WhatsApp tras el primer viewport y cortina de página. */
+/** Encabezado que se oculta al bajar, menú móvil, WhatsApp tras el primer viewport y transición de página. */
 const reducido = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function iniciarMenu() {
@@ -56,22 +56,20 @@ export function instalarCromo() {
   if (listo) return; listo = true;
   addEventListener('scroll', alDesplazar, { passive: true });
 
-  // Cortina de página: cubre (--dur-entrada) → cambia el documento → descubre y el contenido entra con fade
-  const espera = (ms: number) => new Promise((r) => setTimeout(r, ms));
+  // View Transitions (las anima co.css). Desde el índice, la foto visible de esa boda
+  // toma el nombre compartido y viaja hasta la primera foto de su historia.
   document.addEventListener('astro:before-preparation', (e: any) => {
-    if (reducido()) return;
-    const cortina = document.querySelector('.co-cortina');
-    if (!cortina) return;
-    const original = e.loader;
-    e.loader = async () => {
-      cortina.classList.add('is-cubre');
-      await Promise.all([original(), espera(800)]);
-    };
+    const fila = (e.sourceElement as Element | undefined)?.closest?.('.co-indice__fila') as HTMLElement | null;
+    if (!fila || reducido()) return;
+    const n = fila.dataset.n;
+    const grande = document.querySelectorAll<HTMLImageElement>('.co-indice__marco img')[Number(n)];
+    const vista = document.querySelector('.co-indice__vista');
+    const visible = grande && vista && getComputedStyle(vista).display !== 'none'
+      ? grande : fila.querySelector<HTMLElement>('.co-indice__miniatura img, img.co-indice__miniatura');
+    if (visible) visible.style.viewTransitionName = 'boda-foto';
   });
   document.addEventListener('astro:after-swap', () => {
     const r = document.documentElement;
     r.classList.replace('no-js', 'js'); r.classList.add('js', 'co-js');
-    document.querySelector('main')?.classList.add('co-pagina-entra');
-    requestAnimationFrame(() => document.querySelector('.co-cortina')?.classList.remove('is-cubre'));
   });
 }

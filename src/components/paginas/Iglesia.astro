@@ -54,7 +54,7 @@ const ruta = (id: string) => nav[lang].find((n) => n.id === id)!.href;
     </div>
     <ol class="co-proceso__pasos">
       {h.proceso.pasos.map(([e, t, d], i) => (
-        <li class="co-proceso__paso co-mascara"><span class="co-proceso__num" aria-hidden="true">{i + 1}</span><div><p class="co-etiqueta">{e}</p><h3 class="co-h3">{t}</h3><p class="co-cuerpo">{d}</p></div></li>
+        <li class="co-proceso__paso co-fade"><span class="co-proceso__num" aria-hidden="true">{i + 1}</span><div><p class="co-etiqueta">{e}</p><h3 class="co-h3">{t}</h3><p class="co-cuerpo">{d}</p></div></li>
       ))}
     </ol>
   </section>

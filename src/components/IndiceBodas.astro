@@ -42,6 +42,12 @@ const x = { indice: { titulo, nota, todas }, credito };
     document.querySelectorAll<HTMLElement>('[data-indice]').forEach((ix) => {
       const imgs = ix.querySelectorAll('.co-indice__marco img');
       const filas = ix.querySelectorAll<HTMLElement>('.co-indice__fila');
+      // Las fotos ocultas por clip-path no las carga el lazy del navegador: se piden al acercarse
+      const vista = ix.querySelector('.co-indice__vista');
+      if (vista) {
+        const o = new IntersectionObserver(([e]) => { if (!e.isIntersecting) return; imgs.forEach((i) => ((i as HTMLImageElement).loading = 'eager')); o.disconnect(); }, { rootMargin: '600px 0px' });
+        o.observe(vista);
+      }
       filas.forEach((f) => {
         const act = () => {
           const n = Number(f.dataset.n);

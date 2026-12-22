@@ -29,7 +29,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const otro = lang === 'es' ? 'en' : 'es';
 ---
 <!doctype html>
-<html lang={lang} data-theme={tema} class="no-js" transition:animate="none">
+<html lang={lang} data-theme={tema} class="no-js">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -56,7 +56,6 @@ const otro = lang === 'es' ? 'en' : 'es';
       {cromo && <PieDePagina lang={lang} alterna={alterna ?? `/${otro}/`} />}
       {cromo && <WhatsAppTexto lang={lang} />}
     </div>
-    <div class="co-cortina" aria-hidden="true" transition:persist="cortina"></div>
     <script>
       import { iniciarMovimiento } from '../lib/movimiento';
       import { iniciarCromo, instalarCromo } from '../lib/cromo';

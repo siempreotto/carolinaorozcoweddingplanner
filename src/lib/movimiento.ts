@@ -1,4 +1,11 @@
-/** Entradas del sistema: co-mascara, co-fade y titulares data-lineas. Una sola vez. */
+/**
+ * Entradas del sistema.
+ *  - [data-lineas]: titular partido en palabras; cada línea sube en su máscara (una vez).
+ *  - .co-fade: texto secundario con fade + desplazamiento (una vez).
+ *  - .co-foto.co-mascara: revelado tipo velo ligado al scroll (GSAP ScrollTrigger, scrub):
+ *    el marco se abre desde un recorte y la imagen se asienta de 1.12 a 1.
+ *  - Otras .co-mascara (marcadores): barrido con clip-path al entrar.
+ */
 const reducido = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function partir(el: HTMLElement) {
@@ -35,33 +42,63 @@ function partir(el: HTMLElement) {
 let io: IntersectionObserver | null = null;
 let mascaras: HTMLElement[] = [];
 let quitarScroll: (() => void) | null = null;
+let velos: { kill: () => void }[] = [];
 
 /* El clip-path de .co-mascara recorta su propia caja, así que un
-   IntersectionObserver nunca la ve entrar. Para ellas se mide la caja en
-   scroll (pasivo, con rAF): pocas por página. */
+   IntersectionObserver nunca la ve entrar: se mide en scroll (pasivo, con rAF). */
 function revisarMascaras() {
-  const lim = innerHeight * 0.9;
+  const lim = innerHeight * 0.88;
   mascaras = mascaras.filter((e) => {
     if (!e.isConnected) return false;
     const top = e.getBoundingClientRect().top;
-    // La carga diferida del navegador tampoco ve imágenes recortadas: se pide antes
-    if (top < innerHeight * 2.5) e.querySelectorAll('img[loading="lazy"]').forEach((i) => { (i as HTMLImageElement).loading = 'eager'; });
     if (top < lim) { e.classList.add('is-visible'); return false; }
     return true;
   });
   if (!mascaras.length) quitarScroll?.();
 }
 
-export function iniciarMovimiento() {
-  if (!reducido()) document.querySelectorAll<HTMLElement>('[data-lineas]').forEach(partir);
-  const els = [...document.querySelectorAll<HTMLElement>('.co-fade:not(.is-visible), [data-lineas]:not(.is-visible)')];
-  const masc = [...document.querySelectorAll<HTMLElement>('.co-mascara:not(.is-visible)')];
-  if (!('IntersectionObserver' in window)) { [...els, ...masc].forEach((e) => e.classList.add('is-visible')); return; }
+async function velo(fotos: HTMLElement[]) {
+  const [{ gsap }, { ScrollTrigger }] = await Promise.all([import('gsap'), import('gsap/ScrollTrigger')]);
+  gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
+  fotos.forEach((f) => {
+    if (!f.isConnected) return;
+    const img = f.querySelector('img');
+    f.classList.add('is-velo');
+    const tl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: { trigger: f, start: 'top 98%', end: 'top 42%', scrub: 0.6 },
+    });
+    tl.fromTo(f, { clipPath: 'inset(14% 9% 14% 9%)' }, { clipPath: 'inset(0% 0% 0% 0%)' }, 0);
+    if (img) tl.fromTo(img, { scale: 1.12 }, { scale: 1 }, 0);
+    velos.push({ kill: () => { tl.scrollTrigger?.kill(); tl.kill(); } });
+  });
+  ScrollTrigger.refresh();
+}
+
+export async function iniciarMovimiento() {
   io?.disconnect(); quitarScroll?.();
+  velos.forEach((v) => v.kill()); velos = [];
+  const red = reducido();
+  // Partir con la fuente definitiva: si no, las líneas se agrupan con la de respaldo
+  if (!red) {
+    await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1200))]);
+    // Un titular dentro de un bloque .co-fade entra con su bloque (sin animación doble)
+    document.querySelectorAll<HTMLElement>('[data-lineas]').forEach((el) => { if (!el.closest('.co-fade')) partir(el); });
+  }
+  const els = [...document.querySelectorAll<HTMLElement>('.co-fade:not(.is-visible), [data-lineas].is-partido:not(.is-visible)')];
+  const todas = [...document.querySelectorAll<HTMLElement>('.co-mascara:not(.is-visible)')];
+  const fotos = red ? [] : todas.filter((e) => e.classList.contains('co-foto'));
+  const masc = todas.filter((e) => !fotos.includes(e));
+  if (!('IntersectionObserver' in window)) { [...els, ...todas].forEach((e) => e.classList.add('is-visible')); return; }
+
+  if (fotos.length) velo(fotos).catch(() => fotos.forEach((f) => f.classList.add('is-visible')));
+
   io = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add('is-visible'); io!.unobserve(e.target); }
-  }), { threshold: 0.12 });
-  const observar = () => {
+  }), { rootMargin: '0px 0px -12% 0px' });
+  // Dos frames: el estado oculto queda pintado antes de que llegue is-visible
+  requestAnimationFrame(() => requestAnimationFrame(() => {
     els.forEach((e) => io!.observe(e));
     mascaras = masc;
     let pend = false;
@@ -70,6 +107,5 @@ export function iniciarMovimiento() {
     addEventListener('resize', enScroll, { passive: true });
     quitarScroll = () => { removeEventListener('scroll', enScroll); removeEventListener('resize', enScroll); quitarScroll = null; };
     revisarMascaras();
-  };
-  observar();
+  }));
 }

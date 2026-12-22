@@ -18,9 +18,13 @@ export async function iniciarSuave() {
   if (!permitido()) return;
   if (!lenis) {
     const { default: Lenis } = await import('lenis');
-    lenis = new Lenis({ lerp: 0.12, anchors: true });
-    const bucle = (t: number) => { lenis!.raf(t); requestAnimationFrame(bucle); };
-    requestAnimationFrame(bucle);
+    lenis = new Lenis({ lerp: 0.12, anchors: true, autoRaf: false });
+    // Un solo reloj para Lenis y ScrollTrigger: sin desfase de un frame en los scrub
+    const [{ gsap }, { ScrollTrigger }] = await Promise.all([import('gsap'), import('gsap/ScrollTrigger')]);
+    gsap.registerPlugin(ScrollTrigger);
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((t) => lenis!.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
     // El menú y el sobre bloquean el scroll
     const mo = new MutationObserver(() => {
       const c = document.documentElement.classList;
@@ -44,10 +48,9 @@ async function parallax() {
   if (!figs.length) return;
   const [{ gsap }, { ScrollTrigger }] = await Promise.all([import('gsap'), import('gsap/ScrollTrigger')]);
   gsap.registerPlugin(ScrollTrigger);
-  if (lenis) lenis.on('scroll', ScrollTrigger.update);
-  // Desplazamiento del 5% (el sistema permite hasta 8%)
+  // Desplazamiento del 3% (el sistema permite hasta 8%)
   figs.forEach((f) => {
-    const tw = gsap.fromTo(f, { yPercent: 5 }, { yPercent: -5, ease: 'none', scrollTrigger: { trigger: f, start: 'top bottom', end: 'bottom top', scrub: true } });
+    const tw = gsap.fromTo(f, { yPercent: 3 }, { yPercent: -3, ease: 'none', scrollTrigger: { trigger: f, start: 'top bottom', end: 'bottom top', scrub: 0.5 } });
     triggers.push({ kill: () => { tw.scrollTrigger?.kill(); tw.kill(); gsap.set(f, { clearProps: 'transform' }); } });
   });
 }

@@ -122,18 +122,31 @@
    .co-fade          SOLO texto secundario (etiquetas, notas, entradillas): fade + --desplaza-entrada */
 .co-js .co-mascara { clip-path: inset(0 0 100% 0); transition: clip-path var(--dur-entrada) var(--ease-out-soft); }
 .co-js .co-mascara.is-visible { clip-path: inset(0 0 0 0); }
+/* Fotos: revelado tipo velo ligado al scroll (GSAP en movimiento.ts); el marco se abre y la imagen se asienta */
+.co-js .co-mascara.is-velo { transition: none; }
+.co-js .co-mascara.is-velo img { will-change: transform; }
 .co-palabra { display: inline-block; overflow: clip; overflow-clip-margin: 0.18em; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
 .co-palabra > span { display: inline-block; }
-.co-js [data-lineas].is-partido .co-palabra > span { transform: translateY(115%); transition: transform var(--dur-revelado) var(--ease-editorial); transition-delay: calc(var(--i, 0) * var(--stagger-lineas)); }
-.co-js [data-lineas].is-partido.is-visible .co-palabra > span { transform: none; }
-.co-js .co-fade { opacity: 0; transform: translateY(var(--desplaza-entrada)); transition: opacity var(--dur-entrada) var(--ease-in-out-quiet), transform var(--dur-entrada) var(--ease-out-soft); }
+.co-js [data-lineas]:not(.is-partido) { opacity: 0; } /* hasta partirlo con la fuente final: sin parpadeo */
+.co-js .co-fade [data-lineas] { opacity: 1; }
+.co-js [data-lineas].is-partido .co-palabra > span { transform: translateY(112%); }
+.co-js [data-lineas].is-partido em .co-palabra > span, .co-js [data-lineas].is-partido i .co-palabra > span { transform: translateY(112%) skewX(-8deg); }
+/* La transición vive solo en el estado visible: ocultar es instantáneo, revelar siempre se ve (antes se anulaba) */
+.co-js [data-lineas].is-partido.is-visible .co-palabra > span { transform: none; transition: transform 900ms var(--ease-out-soft); transition-delay: calc(var(--i, 0) * 70ms); }
+.co-js [data-lineas].is-partido.is-visible :is(em, i) .co-palabra > span { transition-duration: 1100ms; transition-delay: calc(var(--i, 0) * 70ms + 140ms); }
+.co-js .co-fade { opacity: 0; transform: translateY(var(--desplaza-entrada)); transition: opacity 600ms var(--ease-out-soft), transform 900ms var(--ease-out-soft); }
 .co-js .co-fade.is-visible { opacity: 1; transform: none; }
 
-/* Transición de página: cortina en cal con --ease-in-out-strong, y el contenido nuevo entra con fade --ease-in-out-quiet */
-.co-cortina { position: fixed; inset: 0; background: var(--cal); z-index: 100; clip-path: inset(100% 0 0 0); pointer-events: none; transition: clip-path var(--dur-entrada) var(--ease-in-out-strong); }
-.co-cortina.is-cubre { clip-path: inset(0 0 0 0); }
-.co-pagina-entra { animation: co-fade-pagina var(--dur-ui) var(--ease-in-out-quiet) both; }
-@keyframes co-fade-pagina { from { opacity: 0; } to { opacity: 1; } }
+/* Transición de página: View Transitions. Lo viejo se apaga rápido; lo nuevo sube desde un velo.
+   El encabezado no se mueve y la foto de la boda viaja del índice a su historia. */
+::view-transition-old(root) { animation: 220ms var(--ease-out-soft) both co-vt-sale; }
+::view-transition-new(root) { animation: 560ms cubic-bezier(0.23, 1, 0.32, 1) both co-vt-entra; }
+::view-transition-group(boda-foto) { animation-duration: 650ms; animation-timing-function: cubic-bezier(0.77, 0, 0.175, 1); }
+.co-header { view-transition-name: co-header; }
+.co-vt-foto { view-transition-name: boda-foto; }
+@keyframes co-vt-sale { to { opacity: 0; } }
+@keyframes co-vt-aparece { from { opacity: 0; } }
+@keyframes co-vt-entra { from { opacity: 0; clip-path: inset(6% 0 0 0); transform: translateY(24px); } }
 
 /* Saltar al contenido: primer elemento enfocable de cada página */
 .co-saltar { position: absolute; left: var(--co-margen); top: 8px; z-index: 50; padding: 12px 16px; background: var(--hierro); color: var(--cal); font-size: var(--co-fs-label); font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; }
@@ -171,9 +184,11 @@
     min-height: 640px; background: var(--cal); padding: var(--esp-32, 32px) var(--co-margen) var(--esp-48, 48px);
     border-bottom: 1px solid var(--filete);
     clip-path: inset(0 0 100% 0); visibility: hidden;
-    transition: clip-path var(--dur-ui) var(--ease-in-out-strong), visibility 0s linear var(--dur-ui);
+    transition: clip-path 200ms var(--ease-in-out-quiet), visibility 0s linear 200ms;
   }
-  .co-header.is-abierto .co-menu { clip-path: inset(0 0 0 0); visibility: visible; transition: clip-path var(--dur-ui) var(--ease-in-out-strong), visibility 0s; }
+  .co-header.is-abierto .co-menu { clip-path: inset(0 0 0 0); visibility: visible; transition: clip-path 320ms cubic-bezier(0.23, 1, 0.32, 1), visibility 0s; }
+  .co-menu li { opacity: 0; transform: translateY(12px); transition: opacity 160ms ease-out, transform 160ms ease-out; }
+  .co-header.is-abierto .co-menu li { opacity: 1; transform: none; transition: opacity 400ms cubic-bezier(0.23, 1, 0.32, 1), transform 500ms cubic-bezier(0.23, 1, 0.32, 1); transition-delay: calc(60ms + var(--n, 0) * 40ms); }
 }
 .co-menu ol { list-style: none; margin: 0; padding: 0; }
 .co-menu li { border-bottom: 1px solid var(--filete); }
@@ -221,22 +236,24 @@
 .co-indice__cab { grid-column: 1 / 7; display: flex; justify-content: space-between; align-items: baseline; }
 .co-indice__lista { grid-column: 1 / 8; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--filete); }
 .co-indice__lista li { border-bottom: 1px solid var(--filete); }
-.co-indice__fila { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: var(--esp-24, 24px); padding: var(--esp-32, 32px) 0; text-decoration: none; color: var(--hierro); transition: padding var(--dur-hover) var(--ease-out-soft), color var(--dur-hover) var(--ease-out-soft); }
+.co-indice__fila { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: var(--esp-24, 24px); padding: var(--esp-32, 32px) 0; text-decoration: none; color: var(--hierro); transition: color var(--dur-hover) var(--ease-out-soft); }
+.co-indice__fila > * { transition: transform 260ms cubic-bezier(0.23, 1, 0.32, 1); }
 .co-indice__nombres { font-family: var(--font-display); font-size: var(--co-fs-h2); line-height: 1.05; }
 .co-indice__nombres i { font-family: var(--font-italica); color: var(--acento-texto); padding-inline: 0.08em; }
 .co-indice__meta { font-size: var(--co-fs-label); letter-spacing: 0.16em; text-transform: uppercase; font-weight: 500; color: var(--tinta-suave); display: flex; gap: var(--esp-12, 12px); font-variant-numeric: lining-nums; }
-.co-indice__fila:hover, .co-indice__fila:focus-visible { padding-left: var(--esp-24, 24px); }
+@media (hover: hover) and (pointer: fine) { .co-indice__fila:hover > :not(.co-indice__miniatura) { transform: translateX(24px); } }
+.co-indice__fila:focus-visible > :not(.co-indice__miniatura) { transform: translateX(24px); }
 .co-indice__lista:hover .co-indice__fila:not(:hover) { color: var(--tinta-suave); }
 .co-frame .co-indice__miniatura { display: none; }
 .co-indice__vista { grid-column: 9 / 13; grid-row: 2; align-self: start; position: sticky; top: 24px; margin: 0; }
 .co-indice__marco { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--marcador); }
-.co-indice__marco img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: inset(0 0 100% 0); transition: clip-path var(--dur-entrada) var(--ease-out-soft); }
-.co-indice__marco img.is-activa { clip-path: inset(0 0 0 0); }
+.co-indice__marco img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: inset(100% 0 0 0); transform: scale(1.06); transition: clip-path 0s linear 600ms, transform 0s linear 600ms; }
+.co-indice__marco img.is-activa { z-index: 1; clip-path: inset(0 0 0 0); transform: none; transition: clip-path 600ms cubic-bezier(0.23, 1, 0.32, 1), transform 900ms cubic-bezier(0.23, 1, 0.32, 1); }
 .co-indice__pie { grid-column: 1 / 8; }
 @container co (max-width: 767px) {
   .co-indice__vista { display: none; }
   .co-indice__fila { grid-template-columns: 1fr 88px; row-gap: 6px; align-items: center; padding: var(--esp-24, 24px) 0; }
-  .co-indice__fila:hover, .co-indice__fila:focus-visible { padding-left: 0; }
+  .co-indice__fila:focus-visible > * { transform: none; }
   .co-indice__meta { grid-column: 1; grid-row: 2; }
   .co-frame .co-indice__miniatura { display: block; grid-column: 2; grid-row: 1 / 3; aspect-ratio: 4 / 5; object-fit: cover; width: 88px; }
   .co-indice__cab { flex-direction: column; gap: 8px; }
@@ -428,8 +445,10 @@ fieldset.co-campo { border: 0; margin: 0; padding: 0; }
   .co-js .co-mascara, .co-js .co-fade { clip-path: none !important; transform: none !important; opacity: 0; }
   .co-js .co-mascara.is-visible, .co-js .co-fade.is-visible { opacity: 1; }
   .co-js [data-lineas] .co-palabra > span { transform: none !important; }
+  .co-js [data-lineas] { opacity: 1 !important; }
   .co-hero-v__media img:nth-child(2) { opacity: 0 !important; }
-  .co-cortina { display: none; }
+  ::view-transition-old(root), ::view-transition-new(root), ::view-transition-group(boda-foto) { animation-duration: 160ms !important; }
+  ::view-transition-new(root) { animation-name: co-vt-aparece !important; }
   .co-menu { clip-path: none !important; }
 }
 

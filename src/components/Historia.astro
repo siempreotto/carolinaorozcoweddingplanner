@@ -62,7 +62,7 @@ const base = nav[lang].find((n) => n.id === 'bodas')!.href;
     {items.map((it, n) => {
       const s = (n % 6) + 1;
       if (it.tipo === 'ph') return <div class={`s${s} co-mascara`}><Marcador texto={it.texto} r={it.r} /></div>;
-      return <Foto src={it.f.src} alt={it.f[lang]} class={`s${s}${it.f.bn ? ' co-foto--bn' : ''}`} sizes={tam[s]}
+      return <Foto src={it.f.src} alt={it.f[lang]} class={`s${s}${it.f.bn ? ' co-foto--bn' : ''}${n === 0 ? ' co-vt-foto' : ''}`} sizes={tam[s]} mascara={n !== 0} prioridad={n === 0}
         credito={n === 0 || n === items.length - 1 ? `${tx.foto}: ${v(creditos.fotografia ?? '[x]')}` : undefined} />;
     })}
   </div>

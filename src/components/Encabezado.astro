@@ -30,7 +30,7 @@ const esUrl = lang === 'es' ? `/${lang}/` : alterna;
   </div>
   <nav class="co-menu" id="menu-movil" aria-label={s.menu}>
     <ol>
-      {items.map((i) => <li><a href={i.href} aria-current={actual === i.id ? 'page' : undefined} data-nav={i.id} set:html={i.menu ?? i.label} /></li>)}
+      {items.map((i, n) => <li style={`--n:${n}`}><a href={i.href} aria-current={actual === i.id ? 'page' : undefined} data-nav={i.id} set:html={i.menu ?? i.label} /></li>)}
     </ol>
     <div class="co-menu__pie">
       <p class="co-nota"><a href={contacto.whatsapp[lang]}>WhatsApp</a> · <a href={contacto.instagram}>Instagram</a></p>
