@@ -1,6 +1,11 @@
 import { defineCollection, reference, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
+// /admin guarda las referencias como ruta del archivo ("src/content/bodas/jose-y-caro.mdx"); Astro usa el id.
+// Vacío ("") = sin boda relacionada.
+const idBoda = (v: unknown) => (typeof v === 'string' ? (v.trim() ? v.replace(/^.*\//, '').replace(/\.mdx?$/, '') : undefined) : v);
+const refBoda = () => z.preprocess(idBoda, reference('bodas'));
+
 // Cada boda: lo que no esté confirmado por Carolina se escribe "[por confirmar]", nunca se inventa.
 const bodas = defineCollection({
   loader: glob({ pattern: '**/*.mdx', base: './src/content/bodas' }),
@@ -22,8 +27,11 @@ const bodas = defineCollection({
     }).optional(),
     // Secuencia editorial (12–30): ruta en src/assets/fotos, alt ES/EN, blanco y negro opcional
     fotos: z.array(z.object({ src: z.string(), es: z.string(), en: z.string(), bn: z.boolean().optional() })).default([]),
-    // Créditos: lo que falte queda "[por confirmar]"
-    creditos: z.record(z.string(), z.string()).default({}),
+    // En /admin es una lista {rol, nombre}; aquí queda como objeto rol → nombre
+    creditos: z.preprocess(
+      (v) => (Array.isArray(v) ? Object.fromEntries(v.filter((c) => c?.rol).map((c) => [c.rol, c.nombre ?? '[por confirmar]'])) : v),
+      z.record(z.string(), z.string()),
+    ).default({}),
   }),
 });
 
@@ -32,10 +40,10 @@ const bodas = defineCollection({
 const testimonios = defineCollection({
   loader: glob({ pattern: '**/*.json', base: './src/content/testimonios' }),
   schema: z.object({
-    boda: reference('bodas'),
-    video: z.string().url().optional(),
-    poster: z.string().url().optional(),
-    subtitulos: z.string().url().optional(),
+    boda: refBoda(),
+    video: z.string().url().optional().or(z.literal('').transform(() => undefined)),
+    poster: z.string().url().optional().or(z.literal('').transform(() => undefined)),
+    subtitulos: z.string().url().optional().or(z.literal('').transform(() => undefined)),
     quien: z.object({ es: z.string(), en: z.string() }),
     cita: z.object({ es: z.string(), en: z.string() }),
     orden: z.number().default(99),
@@ -56,7 +64,7 @@ const blog = defineCollection({
     portada: z.string(),
     portadaAlt: z.string(),
     categoria: z.enum(categoriasBlog),
-    boda: reference('bodas').optional(),
+    boda: refBoda().optional(),
     traduccion: z.string().optional(),
     faq: z.array(z.object({ p: z.string(), r: z.string() })).default([]),
     borrador: z.boolean().default(false),

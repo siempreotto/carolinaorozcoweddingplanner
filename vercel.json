@@ -1,0 +1,8 @@
+{
+  "buildCommand": "npm run build",
+  "rewrites": [{ "source": "/api/tina/:path*", "destination": "/api/tina/backend" }],
+  "headers": [
+    { "source": "/admin/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
+    { "source": "/admin", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
+  ]
+}

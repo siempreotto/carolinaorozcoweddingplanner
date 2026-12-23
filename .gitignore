@@ -3,3 +3,8 @@ dist/
 .astro/
 .DS_Store
 vista/
+# TinaCMS: se generan en el build
+tina/__generated__/
+public/admin/
+content/users/
+.env

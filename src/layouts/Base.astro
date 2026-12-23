@@ -9,7 +9,7 @@ import WhatsAppTexto from '../components/WhatsAppTexto.astro';
 import { t, type Lang } from '../lib/i18n';
 import { alterna as rutaAlterna } from '../lib/rutas';
 import { getImage } from 'astro:assets';
-import { foto } from '../lib/fotos';
+import { imagen as resolverImagen } from '../lib/fotos';
 import { negocio, grafo } from '../lib/seo';
 
 interface Props {
@@ -32,7 +32,7 @@ interface Props {
   tipoOg?: 'website' | 'article';
 }
 const { title, description = 'Carolina Orozco, wedding planner de bodas por la Iglesia en Colombia.', lang = 'es', seccion, tema = 'cal', cromo = true, noindex = false, imagen = 'boda-1/14.jpg', schema = [], tipoOg = 'website' } = Astro.props;
-const og = await getImage({ src: foto(imagen), width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 78 });
+const og = await getImage({ src: (await resolverImagen(imagen)).src, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 78 });
 const ogUrl = new URL(og.src, Astro.site).href;
 const ld = grafo([...negocio(Astro.site!, lang), ...schema]);
 const alterna = Astro.props.alterna ?? (seccion ? rutaAlterna(lang, seccion) : undefined);

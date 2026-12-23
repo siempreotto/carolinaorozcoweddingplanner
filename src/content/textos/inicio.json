@@ -1,0 +1,210 @@
+{
+  "es": {
+    "kicker": "Wedding planner · Medellín, Colombia",
+    "titulo": "Bodas por <em>la Iglesia</em> en Colombia.",
+    "manoHero": "[ILUSTRACIÓN A MANO: capilla colonial en línea — pendiente]",
+    "lead": "Más de 10 años planeando bodas católicas: desde la iglesia y la locación hasta el relicario con foto que va en el ramo de la novia.",
+    "imagenAlt": "Salón con techo de madera y una gran corona de flores colgante sobre mesas largas con flores blancas",
+    "sobre": {
+      "etiqueta": "Sobre Carolina",
+      "titulo": "Ingeniera, y <em>wedding planner.</em>",
+      "foto": "[FOTO: Carolina con los novios — pendiente]",
+      "cuerpo": "De pequeña me invitaron a una celebración llena de detalles, y cada momento que planearon me pareció fascinante. Desde entonces soñé con hacerlo realidad para otras personas.",
+      "datos": [
+        "Ingeniera administradora",
+        "Certificada como wedding planner en Uruguay",
+        "Miembro de la Association of Bridal Consultants",
+        "Medellín · con base en Cartagena, Bogotá y Cali"
+      ],
+      "enlace": "Preguntas frecuentes"
+    },
+    "indice": {
+      "titulo": "Bodas reales",
+      "nota": "Fotos provisionales: falta confirmar a qué boda corresponde cada una",
+      "todas": "Ver todas las bodas"
+    },
+    "testimonio": {
+      "etiqueta": "Lo que dicen los novios",
+      "cita": "Aquí va la cita real de una pareja, larga, completa y sin editar. Pendiente de transcribir, con permiso, de sus testimonios en video.",
+      "quien": "[Nombres] y [Nombres]",
+      "donde": "[Lugar], [año]",
+      "video": "Ver su video en Instagram"
+    },
+    "iglesia": {
+      "etiqueta": "Bodas por la Iglesia",
+      "titulo": "La ceremonia no es <em>un trámite</em> antes de la fiesta.",
+      "lista": [
+        {
+          "titulo": "La iglesia y la locación",
+          "texto": "Por ahí empezamos, antes que cualquier otro proveedor."
+        },
+        {
+          "titulo": "El ensayo del ingreso",
+          "texto": "Novio, novia y corte ensayan la entrada a la iglesia."
+        },
+        {
+          "titulo": "El protocolo",
+          "texto": "Quién hace las lecturas, quién las peticiones, y en qué orden."
+        },
+        {
+          "titulo": "Los invitados en la iglesia",
+          "texto": "Ayudo a ubicarlos para que todos lleguen a su lugar."
+        }
+      ],
+      "mano": "[ILUSTRACIÓN A MANO: estampita o medalla — pendiente]"
+    },
+    "colombia": {
+      "etiqueta": "Casarse en Colombia",
+      "titulo": "¿Viven fuera y quieren casarse <em>por la Iglesia</em> en Colombia?",
+      "cuerpo": "Paisajes para dar el sí, proveedores con altos estándares y una gente cálida que hace que sus invitados se vayan felices. Y el cambio de moneda hace que su presupuesto rinda más.",
+      "enlace": "Descargar la guía",
+      "otroIdioma": "Living abroad and planning a Church wedding in Colombia?",
+      "otroEnlace": "Read the guide in English",
+      "fotoAlt": "La novia baila en la fiesta con unas alas de luces, rodeada de invitados"
+    },
+    "proceso": {
+      "etiqueta": "Cómo trabajo",
+      "titulo": "Cinco pasos, del primer mensaje a <em>la entrega</em> de las fotos.",
+      "cuerpo": "Podría escribirles muchas cosas lindas sobre el proceso, pero se los dejo resumidito.",
+      "enlace": "Leer el resumen completo",
+      "pasos": [
+        {
+          "etiqueta": "Videollamada",
+          "titulo": "Nos conocemos",
+          "texto": "Agendamos una videollamada: me cuentan lo que están soñando y yo les cuento cómo trabajo, cuánto cobro, y resolvemos sus dudas."
+        },
+        {
+          "etiqueta": "Antes de firmar nada",
+          "titulo": "Concepto y presupuesto",
+          "texto": "Definimos el concepto y los detalles del día. Armo la lista de chequeo y un presupuesto para comparar cotizaciones, y los asesoro antes de firmar cada contrato con proveedores."
+        },
+        {
+          "etiqueta": "Meses de planeación",
+          "titulo": "Proveedores e iglesia",
+          "texto": "Los acompaño a cada cita, presencial o virtual: degustaciones, flores, vestido y traje. Coordino el ensayo del ingreso a la iglesia y el timing para ustedes y para cada proveedor."
+        },
+        {
+          "etiqueta": "De la iglesia al último baile",
+          "titulo": "El día de la boda",
+          "texto": "Reviso cada montaje, ayudo a ubicar a los invitados en la iglesia y dirijo el protocolo: quién hace las lecturas, las peticiones. Después, el timing de la recepción hasta el final."
+        },
+        {
+          "etiqueta": "Cuando ya están casados",
+          "titulo": "Después",
+          "texto": "Coordino la devolución de los depósitos y la entrega de las fotos y el video."
+        }
+      ]
+    },
+    "cta": {
+      "etiqueta": "Escríbeme",
+      "titulo": "Cuéntenme de <em>ustedes.</em>",
+      "cuerpo": "Díganme cuándo les queda fácil y agendamos una videollamada: me cuentan lo que están soñando y yo les cuento cómo trabajo y cuánto cobro.",
+      "enlace": "Escríbeme"
+    },
+    "credito": "Fotografía: [por confirmar]"
+  },
+  "en": {
+    "kicker": "Wedding planner · Medellín, Colombia",
+    "titulo": "Church weddings <em>in Colombia.</em>",
+    "manoHero": "[HAND ILLUSTRATION: colonial chapel in line — pending]",
+    "lead": "More than 10 years planning Catholic weddings: from the church and the venue to the photo locket tied to the bride’s bouquet.",
+    "imagenAlt": "Hall with a wooden roof and a large hanging flower ring above long tables with white flowers",
+    "sobre": {
+      "etiqueta": "About Carolina",
+      "titulo": "Engineer, and <em>wedding planner.</em>",
+      "foto": "[PHOTO: Carolina with the couple — pending]",
+      "cuerpo": "As a little girl I was invited to a celebration full of details, and every moment they had planned fascinated me. I’ve dreamed of doing the same for others ever since.",
+      "datos": [
+        "Business administration engineer",
+        "Certified wedding planner (Uruguay)",
+        "Member of the Association of Bridal Consultants",
+        "Medellín · with bases in Cartagena, Bogotá and Cali"
+      ],
+      "enlace": "Questions & answers"
+    },
+    "indice": {
+      "titulo": "Real weddings",
+      "nota": "Provisional photos: to be matched to each wedding",
+      "todas": "See all weddings"
+    },
+    "testimonio": {
+      "etiqueta": "What couples say",
+      "cita": "A real quote from a couple goes here, long, complete and unedited. To be transcribed, with permission, from their video testimonials.",
+      "quien": "[Names] and [Names]",
+      "donde": "[Place], [year]",
+      "video": "Watch their video on Instagram"
+    },
+    "iglesia": {
+      "etiqueta": "Church weddings",
+      "titulo": "The ceremony is not <em>a formality</em> before the party.",
+      "lista": [
+        {
+          "titulo": "The church and the venue",
+          "texto": "That’s where we start, before any other supplier."
+        },
+        {
+          "titulo": "The processional rehearsal",
+          "texto": "Groom, bride and wedding party rehearse the entrance."
+        },
+        {
+          "titulo": "The protocol",
+          "texto": "Who does the readings, who the petitions, and in what order."
+        },
+        {
+          "titulo": "Guests in the church",
+          "texto": "I help seat them so everyone finds their place."
+        }
+      ],
+      "mano": "[HAND ILLUSTRATION: holy card or medal — pending]"
+    },
+    "colombia": {
+      "etiqueta": "Marry in Colombia",
+      "titulo": "Living abroad and dreaming of a <em>Church wedding</em> in Colombia?",
+      "cuerpo": "Landscapes to say yes in, suppliers with high standards and warm people who send your guests home happy. And the exchange rate makes your budget go further.",
+      "enlace": "Download the guide",
+      "otroIdioma": "¿Prefieren leerla en español?",
+      "otroEnlace": "Ver la guía en español",
+      "fotoAlt": "The bride dances at the party wearing wings of lights, surrounded by guests"
+    },
+    "proceso": {
+      "etiqueta": "How I work",
+      "titulo": "Five steps, from the first message to <em>your photos.</em>",
+      "cuerpo": "I could write you many lovely things about the process, but here it is in short.",
+      "enlace": "Read the full overview",
+      "pasos": [
+        {
+          "etiqueta": "Video call",
+          "titulo": "We meet",
+          "texto": "We schedule a video call: you tell me what you’re dreaming of, I tell you how I work and what I charge, and we answer your questions."
+        },
+        {
+          "etiqueta": "Before signing anything",
+          "titulo": "Concept and budget",
+          "texto": "We define the concept and the details of the day. I build the checklist and a budget to compare quotes, and advise you before you sign each supplier contract."
+        },
+        {
+          "etiqueta": "Months of planning",
+          "titulo": "Suppliers and church",
+          "texto": "I go with you to every appointment, in person or online: tastings, flowers, dress and suit. I coordinate the church rehearsal and the timeline for you and every supplier."
+        },
+        {
+          "etiqueta": "From the church to the last dance",
+          "titulo": "The wedding day",
+          "texto": "I check every setup, help seat guests in the church and run the protocol: who reads, who leads the petitions. Then the reception timeline until the end."
+        },
+        {
+          "etiqueta": "Once you’re married",
+          "titulo": "After",
+          "texto": "I coordinate returned deposits and the delivery of photos and video."
+        }
+      ]
+    },
+    "cta": {
+      "etiqueta": "Inquire",
+      "titulo": "Tell me about <em>you.</em>",
+      "cuerpo": "Tell me when suits you and we’ll schedule a video call: you tell me what you’re dreaming of and I tell you how I work and what I charge.",
+      "enlace": "Inquire"
+    },
+    "credito": "Photography: [to be confirmed]"
+  }
+}

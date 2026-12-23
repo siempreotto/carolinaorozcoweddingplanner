@@ -41,5 +41,6 @@ export default defineConfig({
     defaultLocale: 'es',
     routing: { prefixDefaultLocale: true, redirectToDefaultLocale: false },
   },
-  image: { layout: 'constrained' },
+  // Fotos subidas desde /admin a Vercel Blob: Astro las descarga y optimiza en el build
+  image: { layout: 'constrained', remotePatterns: [{ protocol: 'https', hostname: '**.public.blob.vercel-storage.com' }] },
 });

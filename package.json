@@ -5,15 +5,31 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "dev:admin": "node scripts/usuario-inicial.mjs && TINA_PUBLIC_IS_LOCAL=true ASTRO_DEV_BACKGROUND=0 tinacms dev -c \"astro dev\"",
+    "build": "node scripts/build.mjs",
+    "build:sitio": "astro build",
     "preview": "astro preview"
   },
   "dependencies": {
     "@astrojs/mdx": "8.1.6",
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
+    "@tinacms/cli": "^4.0.7",
+    "@tinacms/datalayer": "^3.0.0",
+    "@upstash/redis": "^1.41.1",
+    "@vercel/blob": "^3.0.1",
     "astro": "7.4.14",
     "gsap": "3.15.1",
-    "lenis": "1.3.30"
+    "lenis": "1.3.30",
+    "next-auth": "^4.24.15",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tinacms": "^3.15.4",
+    "tinacms-authjs": "^24.0.5",
+    "tinacms-gitprovider-github": "^5.0.0",
+    "upstash-redis-level": "^1.1.1"
+  },
+  "devDependencies": {
+    "@vercel/node": "^44.0.0"
   }
 }

@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import { Picture } from 'astro:assets';
 import { nav } from '../lib/rutas';
-import { foto } from '../lib/fotos';
+import { imagen } from '../lib/fotos';
 import type { Lang } from '../lib/i18n';
 
 interface Props { lang: Lang; titulo: string; nota?: string; todas?: string; /** Solo las destacadas (inicio) o todas (página Bodas) */ soloDestacadas?: boolean; nivel?: 'h1' | 'h2' }
@@ -11,6 +11,7 @@ const credito = lang === 'es' ? 'Fotografía: [por confirmar]' : 'Photography: [
 const bodas = (await getCollection('bodas')).filter((b) => !soloDestacadas || b.data.destacada).sort((a, b) => a.data.orden - b.data.orden);
 const base = nav[lang].find((n) => n.id === 'bodas')!.href;
 const x = { indice: { titulo, nota, todas }, credito };
+const portadas = Object.fromEntries(await Promise.all(bodas.map(async (b) => [b.id, await imagen(b.data.portada)])));
 ---
   <section class="co-indice co-grid" aria-labelledby="ix-t" data-indice>
     <div class="co-indice__cab"><h2 class="co-etiqueta co-etiqueta--filete" id="ix-t">{x.indice.titulo}</h2><p class="co-nota">{nota}</p></div>
@@ -19,14 +20,14 @@ const x = { indice: { titulo, nota, todas }, credito };
         <li><a class:list={['co-indice__fila', { 'is-activa': n === 0 }]} href={`${base}${b.id}/`} data-n={n}>
           <span class="co-indice__nombres">{b.data.pareja[0]} <i>+</i> {b.data.pareja[1]}</span>
           <span class="co-indice__meta"><span>{b.data.lugar}</span><span>{b.data.anio}</span></span>
-          <Picture class="co-indice__miniatura" src={foto(b.data.portada)} alt="" formats={['avif', 'webp']} widths={[176, 352]} sizes="88px" loading="lazy" />
+          <Picture class="co-indice__miniatura" {...portadas[b.id]} alt="" formats={['avif', 'webp']} widths={[176, 352]} sizes="88px" loading="lazy" />
         </a></li>
       ))}
     </ol>
     <figure class="co-indice__vista">
       <div class="co-indice__marco">
         {bodas.map((b, n) => (
-          <Picture src={foto(b.data.portada)} alt={`${b.data.pareja[0]} ${lang === 'es' ? 'y' : 'and'} ${b.data.pareja[1]}`} class={n === 0 ? 'is-activa' : ''}
+          <Picture {...portadas[b.id]} alt={`${b.data.pareja[0]} ${lang === 'es' ? 'y' : 'and'} ${b.data.pareja[1]}`} class={n === 0 ? 'is-activa' : ''}
             formats={['avif', 'webp']} widths={[480, 768, 1024]} sizes="(min-width: 1024px) 40vw, 100vw" loading="lazy" />
         ))}
       </div>

@@ -32,3 +32,11 @@ Textos en inglés (incluidos sobre y pie) · foto suya y de la papelería del so
 - `sitemap-index.xml` con hreflang ES ↔ EN (los pares de rutas están en `astro.config.mjs`), `robots.txt`, `llms.txt` y `llms-full.txt` se generan en el build.
 - Datos estructurados en `src/lib/seo.ts`: negocio (ProfessionalService), Carolina (Person), WebSite, migas, FAQPage y BlogPosting. Solo hechos ya publicados en el sitio.
 - Los posts con `borrador: true` llevan `noindex` y quedan fuera del sitemap, el RSS y llms.txt.
+
+## CMS (/admin)
+- TinaCMS autoalojado: el panel se construye en `public/admin` (`tinacms build`) y el backend es la función de Vercel `api/tina/backend.ts` (con un rewrite en `vercel.json`). Las fotos y los videos van a Vercel Blob por `api/medios.ts`, que exige la sesión de /admin.
+- Esquema en `tina/config.ts`. Los campos de textos se arman solos a partir de `src/content/textos/*.json` (`tina/campos.ts`).
+- Local: `npm run dev:admin` y abrir `http://localhost:4321/admin/index.html`. Los cambios se escriben en los archivos.
+- El primer usuario se crea en el build desde `ADMIN_USUARIO_INICIAL` y `ADMIN_CLAVE_INICIAL` (`scripts/usuario-inicial.mjs`), así ninguna contraseña queda en el repo. Tina solo lo lee cuando su base aún no tiene usuarios.
+- Variables en Vercel: `KV_REST_API_URL`, `KV_REST_API_TOKEN` (Upstash), `BLOB_READ_WRITE_TOKEN`, `GITHUB_PERSONAL_ACCESS_TOKEN`, `NEXTAUTH_SECRET`, `NEXTAUTH_URL`, `GITHUB_BRANCH`. Si faltan, el sitio se publica igual y /admin queda sin conexión (`scripts/build.mjs`).
+- Guía para Carolina: `docs/guia-admin.md`.
